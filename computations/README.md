@@ -1,6 +1,6 @@
 # 厳密計算の再現
 
-2026-12-13 / v1.1
+2026-12-13 / v1.2
 
 いずれも Python 3.10 以上の標準ライブラリのみを使用する。浮動小数点や外部サービスは不要。repoのルートで実行する。
 
@@ -8,6 +8,7 @@
 python computations/schwarzenberger.py --verify
 python computations/jet_defects.py --verify
 python computations/local_ext_models.py --verify
+python computations/local_self_ext.py --verify
 ```
 
 ## Schwarzenberger 条件
@@ -24,7 +25,7 @@ python computations/local_ext_models.py --verify
 
 ## トーリック平滑化研究の局所 Ext 模型
 
-`local_ext_models.py` は [局所代数の証明](../notes/toric_smoothability.md) にある
+`local_ext_models.py` は [主原稿の局所解消](../papers/sections/toric-nonsmoothability.tex) にある
 
 \[
 0\longrightarrow R\xrightarrow{u}R^3\xrightarrow{A}R^4\longrightarrow E\longrightarrow0,
@@ -56,4 +57,37 @@ python computations/local_ext_models.py --verify
 
 この計算は `Ext(E,R)` の局所模型の検算である。Tipler の大域層との同一視、`Ext(E,E)`、大域的な負の自己拡大、変形の障害写像、平滑化の可否を検証したものではない。
 
-一般の証明は `papers/hartshorne.tex` および `notes/toric_smoothability.md` を正本とし、形式証明器による検証は実施していない。大量の生成行列・キャッシュは保存しない。
+## 局所自己 Ext の全トーラス指標
+
+`local_self_ext.py` は同じ E に対する **Ext1(E,E) と Ext2(E,E)** を計算する。上の `local_ext_models.py` とは標的加群と次数の付け方が異なる。
+
+三変数の全 Z³ 指標を保持し、E の各指標空間を Q² 内の0・1・2次元部分空間として構成する。Hom(解消,E) の二つの写像を、この実際の部分空間の基底上の整数行列に展開し、既存の `rank_over_q` により核と像の商の次元を求める。その結果を、[自己 Ext の一般証明](../notes/local_self_ext.md) にある二つの長完全列から得た指標公式と比較する。
+
+全ての非零指標が
+
+\[
+-1\leq\chi_x\leq0,\qquad
+-b-1\leq\chi_y\leq b,\qquad
+-c-p\leq\chi_z\leq c+p-1
+\]
+
+に含まれることを、下端での項の消滅と上端での局所化によりノートで証明している。そのためこの箱を検査すれば各例の全指標を調べたことになる。計算上の零の連続から範囲の十分性を推測していない。
+
+2026-12-13 に19例、3136指標、6272回の厳密な階数評価（うち非空行列2885個）を実行した。全ての指標の重複度が一般公式と一致し、
+
+\[
+\ell\operatorname{Ext}^1(E,E)=3bc+3p+\min(c,p),\qquad
+\ell\operatorname{Ext}^2(E,E)=4p
+\]
+
+を再現した。既定例は p<c、p=c、p>c、b=1、c=1、幅の非対称性、bc=2p を含む。例えば (b,c,p)=(2,2,2) は長さ (20,8)、(3,4,6) は (58,24)、(4,4,8) は (76,32) である。どの例でも指標0の両自己 Ext は零であり、全 Ext1 は非零だった。
+
+個別の全指標の表示は次で行える。
+
+```sh
+python computations/local_self_ext.py --b 2 --c 2 --p 2 --characters
+```
+
+指標0の消滅はトーラス同変な一次変形がないことを表し、非同変な変形方向の不存在を意味しない。ここで検算したのは局所自己 Ext であり、Kuranishi 写像、大域的な Ext1(𝓔,𝓔(−1))、平滑化の可否を計算したものではない。非平滑化は最小解消の成分数とイデアルの高さを使う別の証明で扱う。
+
+一般の証明は `papers/hartshorne.tex`、`notes/toric_smoothability.md`、`notes/local_self_ext.md` を正本とし、形式証明器による検証は実施していない。大量の生成行列・キャッシュは保存しない。

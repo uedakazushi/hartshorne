@@ -1,0 +1,345 @@
+% !TeX root = ../hartshorne.tex
+% 2026-12-13 / v0.1. Known syzygy mechanism; novelty of application unconfirmed.
+\section{最終syzygyの高さとトーリック候補の非平滑化}
+\label{sec:toric-nonsmoothability}
+
+この節では，局所加群の自由解消を平坦族へ持ち上げ，
+最上位の$\operatorname{Ext}$が一般ファイバーにも残ることを示す．
+議論は変形の一次部分やトーラス不変部分に限定されない．
+Chen \cite[Lemma~3.10]{Chen2026}は，以下の模型の
+$(b,c,p)=(1,2,1)$の場合を，第一syzygyの非平滑化から既に排除している．
+ここでは同じ障害の機構をイデアルの高さによって代数的に記述し，
+任意の$b,c,p\geq1$を一括して扱う．
+その上で，Tipler \cite[Proposition~6.2]{Tipler2026}の指定したflagに沿う構成へ適用する．
+局所障害の一般原理を新しい発見とは位置づけず，
+この具体的な適用の独立した新規性も確認を要する．
+
+\subsection{平坦な持上げと最上位Ext}
+
+\begin{lemma}[自由解消の持上げ]
+\label{lem:lift-free-resolution}
+$(B,\mathfrak n)$をNoether局所環，$t\in\mathfrak n$を$B$上の非零因子，
+$R=B/(t)$とする．有限生成$B$加群$\mathcal M$上でも$t$が非零因子であると仮定する．
+$M=\mathcal M/t\mathcal M$が$s\geq1$に対して有限自由解消
+\[
+ 0\longrightarrow R^{\beta_s}\xrightarrow{d_s}
+ R^{\beta_{s-1}}\longrightarrow\cdots\longrightarrow
+ R^{\beta_0}\longrightarrow M\longrightarrow0
+\]
+を持てば，$t$による還元がこの解消と一致する自由解消
+\[
+ 0\longrightarrow B^{\beta_s}\xrightarrow{\widetilde d_s}
+ B^{\beta_{s-1}}\longrightarrow\cdots\longrightarrow
+ B^{\beta_0}\longrightarrow\mathcal M\longrightarrow0
+\]
+が存在する．特に，特殊ファイバーで指定したBetti数を増やす必要はない．
+\end{lemma}
+
+\begin{proof}
+$R^{\beta_0}\to M$の生成元を$\mathcal M$へ持ち上げると，
+Nakayamaの補題により$B^{\beta_0}\to\mathcal M$は全射となる．
+その核を$\mathcal K_1$と置く．
+$\operatorname{Tor}_1^B(\mathcal M,R)=\ker(t:\mathcal M\to\mathcal M)=0$
+なので，還元後の核は指定した解消の第一syzygyである．
+また$\mathcal K_1$は自由加群の部分加群だから，$t$は$\mathcal K_1$上でも非零因子となる．
+同じ操作を反復し，各段の生成元と微分を持ち上げる．
+
+最後に得られる$\mathcal K_s$は$t$に関してtorsion-freeであり，
+$\mathcal K_s/t\mathcal K_s\simeq R^{\beta_s}$である．
+基底を持ち上げた全射$B^{\beta_s}\to\mathcal K_s$の核を$\mathcal L$とすると，
+$\operatorname{Tor}_1^B(\mathcal K_s,R)=0$により$\mathcal L/t\mathcal L=0$となる．
+再びNakayamaの補題から$\mathcal L=0$を得る．
+この構成は元の基底と微分を還元後に復元する．
+\end{proof}
+
+\begin{theorem}[最終項が階数1である場合の高さ障害]
+\label{thm:last-syzygy-height}
+$(B,\mathfrak n)$を次元$d+1$の正則局所環，$d\geq1$とし，
+$R=B/(t)$を次元$d$の正則局所環とする．
+有限生成$R$加群$M$が，$s\geq1$に対して
+\[
+ 0\longrightarrow R\xrightarrow{u}R^q\longrightarrow
+ \cdots\longrightarrow R^{\beta_0}\longrightarrow M\longrightarrow0
+\]
+という自由解消を持つと仮定する．
+$u$の成分の生成するイデアルが$R$の極大イデアルを根基とし，$q\leq d$であるとする．
+このとき，$t$が非零因子となる有限生成$B$加群$\mathcal M$で
+$\mathcal M/t\mathcal M\simeq M$を満たすものについて，
+$\mathcal M[1/t]$は$\operatorname{Spec}B[1/t]$全体で局所自由にはならない．
+\end{theorem}
+
+\begin{proof}
+補題\ref{lem:lift-free-resolution}により解消を持ち上げ，
+最終列を$\widetilde u=(\widetilde u_1,\ldots,\widetilde u_q)^t$とする．
+$J=(\widetilde u_1,\ldots,\widetilde u_q)\subset B$と置けば，
+持ち上げた解消の双対の最終余核は
+\begin{equation}
+ \operatorname{Ext}^s_B(\mathcal M,B)\simeq B/J.
+ \label{eq:persistent-top-ext}
+\end{equation}
+特殊ファイバーの仮定から
+$\sqrt{J+(t)}=\mathfrak n$である．
+
+もし$\mathcal M[1/t]$が局所自由なら，有限自由解消の局所化によって
+\[
+ (B/J)[1/t]\simeq
+ \operatorname{Ext}^s_{B[1/t]}(\mathcal M[1/t],B[1/t])=0
+\]
+となる．従ってある$N$に対して$t^N\in J$となり，
+$\sqrt J=\sqrt{J+(t)}=\mathfrak n$を得る．
+しかし次元$d+1$のNoether局所環の極大イデアルを根基に持つイデアルは，
+$d$個以下の元では生成できない
+\cite[Proposition~10.60.9, Tag~00KQ]{StacksProject}．
+$J$は$q\leq d$個の元で生成されるので矛盾する．
+\end{proof}
+
+\begin{remark}[Extの欠陥の平坦な残存]
+\label{rem:persistent-ci-ext}
+定理の仮定では，特殊ファイバーでの次元定理により$q=d$である．
+従って
+$\widetilde u_1,\ldots,\widetilde u_d,t$は$B$のparameter systemである．
+正則局所環はCohen--Macaulayなので，これはこの順序でも正則列となる．
+よって\eqref{eq:persistent-top-ext}の$B/J$は次元1の完全交叉環であり，
+$t$はその上で非零因子である．さらに
+\[
+ \operatorname{Ext}^s_B(\mathcal M,B)/t
+ \operatorname{Ext}^s_B(\mathcal M,B)
+ \simeq R/(u_1,\ldots,u_d).
+\]
+例えば$B=K[[t,x_1,\ldots,x_d]]$なら，$B/J$は$K[[t]]$上有限自由で，
+その階数は$\ell_R R/(u_1,\ldots,u_d)$である．
+ここで$B/J$において$(t)$は極大イデアルを根基に持つため，極大イデアル進完備性と
+$t$進完備性は同値である．有限性は，右辺の有限個の生成元を持ち上げ，
+完備性を使って$t$進的に生成することから従う．
+局所自由でない部分は移動し得るが，このExtの欠陥は一般ファイバーから消えない．
+\end{remark}
+
+\begin{remark}[一般ファイバーと再完備化の区別]
+\label{rem:generic-fibre-not-recompletion}
+定理で必要なのは$\operatorname{Spec}B[1/t]$全体での局所自由性である．
+$B=K[[x,y,z,t]]$を$K((t))[[x,y,z]]$へ置き換えると，
+この条件を弱めてしまう．例えば
+$J=(x+t,y,z^p)$に対して，$B/J$は$t$に関してtorsion-freeであり，
+$(B/J)[1/t]\neq0$である．
+一方，$K((t))[[x,y,z]]$では$x+t$が単元になる．
+これは一般ファイバーを固定した原点で再完備化する際に，
+移動した特異点$x=-t$を落とすことに対応する．
+大域的な局所自由な一般ファイバーは前者の条件を満たすため，定理が適用できる．
+\end{remark}
+
+\subsection{階数2の局所模型}
+
+体$K$上の$R=K[x,y,z]_{(x,y,z)}$を考え，$b,c,p\geq1$とする．
+\[
+ F=\operatorname{coker}\left(
+ R\xrightarrow{(x,y^b,z^c)^t}R^3\right),\qquad
+ Q=R/(x,y,z^p).
+\]
+$F$の生成元を$g_0,g_1,g_2$とし，
+$q:F\to Q$を$q(g_0)=1,\ q(g_1)=q(g_2)=0$で定める．
+$E=\ker q$と置く．
+
+\begin{proposition}[局所模型の最小解消]
+\label{prop:toric-local-resolution}
+$E$は階数2のtorsion-free加群で，$E^{**}\simeq F$である．
+生成元$(yg_0,z^pg_0,g_1,g_2)$に関する最小自由解消は
+\begin{equation}
+\begin{gathered}
+ 0\longrightarrow R\xrightarrow{u}R^3\xrightarrow{A}R^4
+ \longrightarrow E\longrightarrow0,\\
+ u=\begin{pmatrix}x\\-z^p\\y\end{pmatrix},\quad
+ A=\begin{pmatrix}
+ z^p&x&0\\
+ -y&0&x\\
+ 0&y^{b+1}&y^bz^p\\
+ 0&yz^c&z^{p+c}
+ \end{pmatrix}.
+\end{gathered}
+ \label{eq:toric-local-resolution}
+\end{equation}
+また
+\[
+ \operatorname{Ext}^1_R(E,R)\simeq R/(x,y^b,z^c),
+ \qquad
+ \operatorname{Ext}^2_R(E,R)\simeq Q.
+\]
+その長さはそれぞれ$bc$，$p$である．
+\end{proposition}
+
+\begin{proof}
+$F$は極大イデアルの外で局所自由であり，
+長さ1の最小自由解消とAuslander--Buchsbaum公式から
+$\operatorname{depth}_R F=2$である．
+従って有限長のtorsion部分を持たず，正則環上の$S_2$条件から反射的である．
+$E\subset F$の商は有限長なので，$E$はtorsion-freeで$E^{**}\simeq F$となる．
+$Q$の階数は零，$F$の階数は2だから，$E$の階数も2である．
+
+$E$は$xg_0,yg_0,z^pg_0,g_1,g_2$で生成されるが，
+$xg_0=-y^bg_1-z^cg_2$なので最初の元は除ける．
+残る四つの生成元の関係$(a,d,e,f)$は
+$ay+dz^p=rx,\ e=ry^b,\ f=rz^c$
+を満たす$r\in R$に対応する．
+正則列$(y,z^p,x)$のKoszul関係より，
+$(a,d,r)$は$(z^p,-y,0)$，$(x,0,y)$，$(0,x,z^p)$で生成される．
+これらは$A$の三列を与える．
+$Au=0$であり，$Av=0$の最初の二行から
+$v=(xh,-z^ph,yh)$と分かるので，\eqref{eq:toric-local-resolution}は完全である．
+全成分が極大イデアルに属するため，この解消は最小である．
+
+双対解消の最終余核が$\operatorname{Ext}^2_R(E,R)=Q$を与える．
+$\ker u^t$は
+\[
+ v_1=(z^p,x,0),\quad v_2=(-y,0,x),\quad v_3=(0,y,z^p)
+\]
+で生成され，関係は$yv_1+z^pv_2-xv_3=0$である．
+$A^t$の像は$v_1,v_2,y^bv_3,z^cv_3$で生成されるから，
+第一Extは$v_3$を生成元，$x,y^b,z^c$を関係とする巡回加群である．
+長さは単項式基底から従う．
+\end{proof}
+
+\begin{corollary}[局所模型の非平滑化]
+\label{cor:local-model-nonsmoothable}
+任意の$b,c,p\geq1$に対して，上の$E$は局所自由な加群へ平滑化しない．
+正確には，$B/(t)\simeq R$を満たす次元4の正則局所環$B$上の任意の有限生成加群
+$\mathcal M$について，$t$が$\mathcal M$上の非零因子で
+$\mathcal M/t\mathcal M\simeq E$なら，
+$\mathcal M[1/t]$は$\operatorname{Spec}B[1/t]$上局所自由ではない．
+さらに，持ち上げた解消の最終列を
+$(\widetilde u_1,\widetilde u_2,\widetilde u_3)^t$とすると，
+\[
+ \operatorname{Ext}^2_B(\mathcal M,B)
+ \simeq B/(\widetilde u_1,\widetilde u_2,\widetilde u_3)
+\]
+は$t$に関してtorsion-freeで，特殊ファイバーは$Q$である．
+\end{corollary}
+
+\begin{proof}
+命題\ref{prop:toric-local-resolution}の最終列の成分の生成するイデアルは
+$(x,y,z^p)$であり，$R$の極大イデアルを根基とする．
+定理\ref{thm:last-syzygy-height}を$d=3,\ s=2,\ q=3$として適用すればよい．
+最後の主張は注意\ref{rem:persistent-ci-ext}による．
+\end{proof}
+
+\begin{remark}[数値条件と商写像]
+\label{rem:quotient-matters}
+この非平滑化は$bc=2p$の場合にも成立する．
+従って反射化のExt長と有限長商の長さの数値的な釣合いだけでは，
+この商写像$q$の核の平滑化は保証されない．
+最小の例$(b,c,p)=(1,2,1)$はChenの既知の排除例である
+\cite[Lemma~3.10]{Chen2026}．
+同じ反射加群$F=\operatorname{coker}(x,y,z^2)^t$でも，
+$g_2\mapsto1,\ g_0,g_1\mapsto0$という長さ1の商の核には平滑化が存在する．
+その族の解消はBetti数$(5,4,1)$を持ち，最終列は$(x,y,z,t)^t$となる
+\cite[Example~3.7]{Chen2026}．
+四つの成分は次元4の全空間内の一点を定められるため，上の高さ障害とは矛盾しない．
+\end{remark}
+
+\subsection{Tiplerのflag構成への適用}
+
+\begin{theorem}[指定したflag構成の非平滑化]
+\label{thm:tipler-flag-nonsmoothable}
+$n\geq3$とし，Tipler \cite[\S6.2, 式(46), Proposition~6.2]{Tipler2026}の構成で，
+初期反射層$\mathcal F$の最初の三つの幅が
+\[
+ c_{\rho_0}=1,\qquad c_{\rho_1}=b>0,\qquad c_{\rho_2}=c>0
+\]
+であり，対応する三直線が相異なるとする．
+他の幅には制限を課さない．
+同命題の証明で
+$\sigma_k=\langle\rho_0,\ldots,\rho_{k-1}\rangle$というflagを選び，
+$p_3=p\geq1$回の3-elementary injectionを行った後，
+任意の回数の$k$-elementary injection，$k\geq4$，を指定されたflagに沿って行う．
+その最終層$\mathcal E$は，$\mathbb P^n$上のベクトル束へ平滑化しない．
+
+ここで排除するのは，任意の離散付値環上の平坦な連接層で，
+特殊ファイバーが$\mathcal E$，一般ファイバーが局所自由となる族である．
+体拡大，パラメータの分岐，非同変変形を許しても結論は変わらない．
+\end{theorem}
+
+\begin{proof}
+まず$\sigma_3$に対応するアフィン開集合
+\[
+ U_{\sigma_3}\simeq\mathbb A^3_{x,y,z}
+                 \times(\mathbb G_m)^{n-3}
+\]
+上の加群を同定する．
+三直線の非零ベクトルを定数倍して
+$\ell_0+\ell_1+\ell_2=0$とする．
+横断指標格子を$\mathbb Z^3$とすると，
+式(46)の多重フィルトレーションは
+\[
+ g_0=x^{-1}\ell_0,\qquad
+ g_1=y^{-b}\ell_1,\qquad
+ g_2=z^{-c}\ell_2
+\]
+で生成される加群である．
+生成元の指標は$(-1,0,0),(0,-b,0),(0,0,-c)$であり，
+唯一の関係は
+\[
+ xg_0+y^bg_1+z^cg_2=0.
+\]
+実際，一つの座標だけが所定の負の範囲にある重みでは対応する直線，
+全座標が非負の重みでは全二次元空間，それ以外では零となる．
+関係がこれ一つであることは，
+$x,y^b,z^c$に共通の非単元因子がないことから従う．
+この記述には$\sigma_3$の三本以外のrayの幅は現れない．
+
+Proposition~6.2の証明で，$j$回目の3-elementary injectionは，
+この開集合上で重み$(-1,0,j-1)$の直線を消す．
+従って$p$回の修正の商は，指標$(-1,0,0)$の生成元を持つ
+$R/(x,y,z^p)$であり，商写像は$g_0\mapsto1,\ g_1,g_2\mapsto0$となる．
+ここでは$R=\mathbb C[x,y,z]$と書き，トーラス方向のLaurent多項式環への
+スカラー拡大を省略している．
+$k\geq4$の修正の商は$V(\sigma_k)$に支持される．
+$U_{\sigma_3}$の軌道は$\sigma_3$の面に対応する一方，
+$V(\sigma_k)$の軌道は$\sigma_k$を含む錐に対応するので，
+$V(\sigma_k)\cap U_{\sigma_3}=\varnothing$である．
+従って最後までこの局所模型は変わらない．
+
+平滑化の族$\mathcal G$が存在すると仮定し，
+その底の離散付値環を$A$，一様化元を$t$とする．
+特殊ファイバーの軌道閉包$V(\sigma_3)$の一般点を$\xi$とし，
+\[
+ B=\mathcal O_{\mathbb P^n_A,\xi},\qquad
+ \mathcal M=\mathcal G_\xi
+\]
+と置く．$B$は次元4の正則局所環であり，
+$B/(t)\simeq K[x,y,z]_{(x,y,z)}$である．
+ここで$K$は特殊ファイバーの軌道の関数体であり，
+必要なら底の体拡大も含める．
+平坦性から$t$は$\mathcal M$上の非零因子となり，
+既に同定した局所模型により$\mathcal M/t\mathcal M\simeq E$である．
+一般ファイバーの局所自由性は，
+$\mathcal M[1/t]$が$\operatorname{Spec}B[1/t]$全体で局所自由であることを意味する．
+これは系\ref{cor:local-model-nonsmoothable}に反する．
+議論は$A$の分岐やトーラス作用に依存しない．
+\end{proof}
+
+\begin{corollary}[既存の明示的候補への適用範囲]
+\label{cor:tipler-explicit-representatives}
+Tipler \cite[Theorems~1.7--1.9, \S\S6.3--6.5]{Tipler2026}の証明において，
+上記のflagを用いて構成される明示的な代表元はいずれも平滑化しない．
+これには，初期の幅が
+\[
+ (1,6a,6a,0,0),\quad
+ (1,4a+3,4a+3,4a+3,0),\quad
+ (1,120a,120a,0,0,0),
+\]
+および各次元で選ばれる整数$m$に対する
+$(1,ma,ma,0,\ldots,0)$の構成が含まれる．
+ここで$a$は各構成に指定された正整数の範囲を動く．
+これらの層の任意の直線束による捩りにも同じ結論が成り立つ．
+\end{corollary}
+
+\begin{proof}
+いずれも最初の三つの幅は$1,b,c$で$b,c>0$である．
+第三Chern類を消すための第一段階は
+$p_3=c_3(\mathcal F)/2>0$回の修正からなるので，
+定理\ref{thm:tipler-flag-nonsmoothable}が適用できる．
+直線束による捩りは局所加群を変えない．
+\end{proof}
+
+この系が排除するのは指定された構成の代表元である．
+同じChern多項式を持つすべてのtorsion-free層，
+別の商写像や別の多重フィルトレーションを持つトーリック層まで排除したものではない．
+従って，Hartshorne分解予想の新しい次元範囲やChern類範囲は，この系からは得られない．

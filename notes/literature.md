@@ -1,6 +1,6 @@
 # 一次資料・適用範囲・新規性の確認
 
-2026-12-13 / v2.0。以下は実際に確認した資料と、その限界である。分野全体の調査完了や新規性確定を意味しない。
+2026-12-13 / v2.1。以下は実際に確認した資料と、その限界である。分野全体の調査完了や新規性確定を意味しない。
 
 ## 原点と近年の状況
 
@@ -26,7 +26,7 @@
 
 ## Toric退化とsmoothability
 
-- **C. Tipler**, *Stable toric sheaves. I: Chern classes*, [arXiv:2510.14651v3](https://arxiv.org/abs/2510.14651v3)（v1:2025-10-16、v3:2026-09-28）。[v3全文](https://arxiv.org/html/2510.14651v3)とPDFを確認した。以下の定理番号はv3による。書誌はこの版に固定し、刊行版の巻号・頁・DOIを未確認のまま補わない。
+- **C. Tipler**, *Stable toric sheaves. I: Chern classes*, [arXiv:2510.14651v3](https://arxiv.org/abs/2510.14651v3)（v1:2025-10-16、v3:2026-09-28）。[v3全文](https://arxiv.org/html/2510.14651v3)と[PDF](https://arxiv.org/pdf/2510.14651v3)を確認した。刊行版は *Journal of the Institute of Mathematics of Jussieu*, First View, 1–52、2026-12-02オンライン公開、DOI [10.1017/S1474748026102254](https://doi.org/10.1017/S1474748026102254)であることを[出版社の記事ページ](https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/article/stable-toric-sheaves-i-chern-classes/B678F6696FB7B7BF9D3E8D5A3579B928)の書誌データと[FirstView一覧](https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/firstview)で確認した。以下の**定理番号・本文頁はv3**による。刊行版の本文・定理番号は未照合であり、巻号は補わない。
 
 Proposition2.6は滑らかな偏極toric多様体上で、指定Hilbert多項式のGieseker半安定束の存在を、同じ多項式をもつ**smoothableなGieseker半安定toric torsion-free sheaf**の存在と同値にする。Corollary2.7はP^n上のChern類による定式化、Proposition2.8はrank2半安定の場合をc1=0へ還元する。これは半安定の場合の還元であり、非安定束の問題も自動的に解決するものではない。
 
@@ -38,9 +38,98 @@ Theorem1.9（本文Proposition6.4）は各n≥3に対して正整数mを与え�
 c(E_t)=1+(2mt+1)H+(m^2t^2+2mt)H^2
 \]
 
-を満たす。したがってc_i=0（i≥3）かつΔ=4c2−c1²=4mt−1>0の候補が全次元にある。適切に割り切れるtの選択でSchwarzenbergerの整数性制約にも適合するが、**これらの局所自由へのsmoothabilityは証明されていない**。Theorems1.7–1.8はP4・P5でより具体的な族を与える。§6.5末尾は変形理論の解析を今後の課題としている。数値条件とtoric sheafの存在のみをHartshorne予想の反例と扱わない。
+を満たす。したがってc_i=0（i≥3）かつΔ=4c2−c1²=4mt−1>0の候補が全次元にある。適切に割り切れるパラメータでSchwarzenbergerの整数性制約にも適合する。Tipler自身はこれらの平滑化を示しておらず、v3 §6.5末尾 p42は変形理論を今後の課題としている。v3本文・参考文献と刊行版の参考文献に、以下のPerrinおよびXuemiao Chenの論文への参照は見当たらない。
 
-本研究で検討する余次元3の局所表示・Extと大域的smoothabilityの関係は、Tiplerの構成自体とは区別する。局所一次変形に平滑化方向がないことだけから、より高次に始まる平滑化や特異点の移動を排除したとは結論しない。
+本研究では、Proposition6.2の証明で指定された旗に沿う構成の局所加群を同定し、**その具体的な代表層**の平滑化不能を示す。これは同じChern類のすべての層、別のelementary injectionの経路、またはすべての余次元3候補を排除する主張ではない。関係する既知の局所障害は次項のChen Lemma3.10に既に現れる。
+
+### Perrinの還元的極限の必要条件
+
+- **N. Perrin**, *Déformations de fibrés vectoriels sur les variétés de dimension 3*。[arXiv:math/0112199v1](https://arxiv.org/pdf/math/0112199)（2001-12-19）の本文を取得して確認した。刊行情報は *Manuscripta Mathematica*116(4) (2005),449–474、DOI [10.1007/s00229-004-0537-y](https://doi.org/10.1007/s00229-004-0537-y)である。出版社による書誌は確認したが、以下の番号・頁は**2001年原稿**による。
+
+原稿の設定は、代数閉体上の滑らかな射影3次元多様体X、階数2のtorsion-free半安定層のモジュライM_X(0,c2,0)、剰余体を含むDVR A上の平坦族である。Definition1.2 p3の「還元的な変形」は、全空間上の正次数の**層Ext**が一様化元πで消されることを意味する。Q=E**/Eの台が空間方向に被約であるという条件ではない。
+
+Theorem2.4 p7（IntroductionのTheorem0.2）は、還元的なベクトル束の極限に対して
+
+\[
+0\longrightarrow Q\xrightarrow{i}\mathcal Ext^1_X(E,\mathcal O_X)
+\longrightarrow\mathcal Ext^3_X(Q,\mathcal O_X)\longrightarrow0
+\]
+
+を与える。Lemma2.1 p6は還元性を仮定せず、全空間の $T_i=\mathcal Ext^i(\mathcal E,\mathcal O)$ について
+
+\[
+Q\simeq\ker(\pi:T_1\to T_1),\qquad
+\mathcal Ext^2_X(E,\mathcal O_X)\simeq T_2/\pi T_2,
+\]
+\[
+0\to T_1/\pi T_1\to\mathcal Ext^1_X(E,\mathcal O_X)
+\to\ker(\pi:T_2\to T_2)\to0
+\]
+
+を示す。従って還元性を落としてTheorem2.4の同じ短完全列をそのまま使うことはできない。
+
+Theorem2.6 pp8–9（Theorem0.3）はさらに、任意の連接層Gについて、双対解消のスペクトル系列から得られる写像の合成
+
+\[
+\mathcal Hom(Q,G)\to\mathcal Hom(E^{**},G)
+\xrightarrow{\psi}\mathcal Ext^2(\mathcal Ext^1(E,\mathcal O_X),G)
+\xrightarrow{\mathcal Ext^2(i,G)}\mathcal Ext^2(Q,G)
+\]
+
+の消滅を要求する。Proposition2.9 p10によりG=Qでの検査へ帰着できる。一方、Theorem2.3 p7の対称自己双対性・theta characteristicとTheorem2.8 pp9–10の追加障害は純1次元の特異台を仮定するので、点特異点の局所模型に直接用いない。
+
+**本研究の局所模型との比較（上記定理からの代数的計算）。** Rを3次元正則局所環、A0=R/(x,y^b,z^c)、Q=R/(x,y,z^p)とする。局所的に行列式を自明化してPerrinの双対列を比較すると、Qは完全交叉Artin Gorenstein加群なので、還元的平滑化の必要条件は
+
+\[
+0\longrightarrow Q\longrightarrow A0\longrightarrow Q\longrightarrow0
+\]
+
+となる。長さの一致bc=2pだけでは足りない。A0からQへの全射にはc≥pが必要で、bc=2pと併せるとb≤2。この短完全列が存在するのは、b=1,c=2pまたはb=2,c=pの場合に限り、実際それぞれ核(z^p)、核(y)がQに同型になる。この検査は還元的な平滑化に関する必要条件にすぎず、通過した二つの場合も本稿の高さによる障害で排除される。Perrinの射影的設定をすべての局所族にそのまま置き換えたと主張せず、局所的な比較と、下記Chenの一般の局所定理を区別する。
+
+### Chenの点特異点の障害と本研究との重なり
+
+- **X. Chen**, *Point Singularities and Bubbling in Degenerations of Rank-Two Bundles on Threefolds*, [arXiv:2606.25110v1](https://arxiv.org/abs/2606.25110v1)（2026-06-23）。[PDF](https://arxiv.org/pdf/2606.25110)のDefinition2.1、Theorem2.3、Remark2.4、§2.3、Proposition3.1とその証明、Lemma3.10、Remark3.13を直接確認した。以下はこの版の番号・頁である。
+
+複素3次元球B上の階数2torsion-free層Cが、原点だけで非局所自由であり、B×Δ上で一般ファイバーがベクトル束となる族の中心ファイバーであるとする。Theorem2.3 p6（証明 pp12–14）は
+
+\[
+\ell\mathcal Ext^1_B(C,\mathcal O_B)
+=2\,\ell(C^{**}/C)>0
+\]
+
+を与える。Perrinの意味での還元性は不要であり、Remark2.4 pp6–7がこの違いを明記する。非自由な階数2反射層の孤立点特異点は平滑化できないという帰結も含まれる。Remark3.13 p25には、パラメータの分岐によって全空間のExtがtで消えなくなる平滑化が明記されている。従って還元性を任意の平滑化の自動的性質と扱ってはならない。
+
+**直接重なる先行例はLemma3.10 pp23–24である。** そこで
+
+\[
+F_{\min}=\operatorname{coker}(\mathcal O_B
+\xrightarrow{(z_1,z_2,z_3^2)^t}\mathcal O_B^3)
+\]
+
+の長さ1商q(e1)=1、q(e2)=q(e3)=0の核は平滑化不能と証明されている。本研究の(b,c,p)=(1,2,1)そのものである。証明では核の4生成元を族へ持ち上げ、第1 syzygyである階数2反射層の孤立特異点の平滑化不能に帰着する。Lemma3.10自体はExt長さ1とCorollary2.15を使うが、Theorem2.3を使えば同じsyzygyの機構は本研究の全パラメータに適用できる。この一般化は本研究側の導出であり、Chenが同じパラメータ族の式を明記したという意味ではない。
+
+比較のため、Proposition3.1 pp17–18と§3.2 pp19–21は、F=coker(f1,f2,f3²)^tからO/(f1,f2,f3)への**第3生成元を1へ送る**商の核の平滑化を構成する。これは5生成元、Betti数(5,4,1)の模型であり、本研究の4生成元、Betti数(4,3,1)の模型とは異なる。従って反射包、商の長さ、さらにbc=2pという長さの釣合いだけでは平滑化は決まらず、実際の商写像が重要である。太った点商一般を平滑化不能とする主張も誤りである。
+
+- **X. Chen**, *Point Singularities and Local Third Chern Classes for Rank-Two Torsion-free Sheaves on Threefolds*, [arXiv:2607.01402v1](https://arxiv.org/abs/2607.01402v1)（2026-07-01）。[PDF](https://arxiv.org/pdf/2607.01402)のDefinition2.1 p5、Theorem2.3 pp6–7、Corollary2.5 p7を直接確認した。孤立点特異点に対してc3(C,x)=ℓExt1(C,O)_x−2ℓ(C**/C)_xを定義し、全特異点が固定した内側の球に含まれる階数2の平坦族で、その総和が不変であることを示す。本模型ではこの不変量はbc−2pとなる。bc=2pのとき、この数値障害自体は消えるため、以下の生成元による障害と区別する。
+
+### 高さの標準入力と今回の適用範囲
+
+- **The Stacks Project**, [Proposition10.60.9, Tag00KQ](https://stacks.math.columbia.edu/tag/00KQ)と[Lemma10.60.12, Tag0BBZ](https://stacks.math.columbia.edu/tag/0BBZ)の本文・証明を確認。d次元Noether局所環の定義イデアルには少なくともd個の生成元が必要であり、r生成イデアルの極小素イデアルの高さはr以下である。これは標準的なKrullの高さ定理で、本研究の新しい一般原理ではない。
+
+本研究の局所模型の最小自由解消は(4,3,1)、最後の列は(x,−z^p,y)^tである。平坦DVR族へ持ち上げると、正則4次元局所環上のExt2は3生成イデアルJによる巡回商になる。一般ファイバーの局所自由性はt∈√Jを要求し、特殊ファイバーの孤立性はJ+(t)が極大イデアルに準素的であることを要求する。この二つから高さ4の3生成イデアルが必要になり、上の既知定理に反する。ここでは還元性・同変性・一次変形への制限は不要である。証明と局所同定は[トーリック研究ノート](toric_smoothability.md)および[現行主原稿](../papers/hartshorne.tex)を参照する。
+
+Tipler v3のProposition6.2の証明 pp36–38では、最初の錐σ3=〈ρ0,ρ1,ρ2〉における局所表示は、そこに含まれる三つの幅だけに依存する。従ってcρ0=1、cρ1=b>0、cρ2=c>0、p3=p>0なら、その他の幅が非零でも本模型となる。指定の旗に沿う余次元4以上の修正はUσ3に影響しない。以下の表はこの**特定の構成代表**への適用を整理したものである。
+
+| Tipler v3の族 | 幅の選択 | p3 | 確認箇所 |
+| --- | --- | --- | --- |
+| Theorem1.7のE_t（P4） | (1,6t,6t,0,0) | 18t² | §6.3 p39 |
+| Theorem1.7のF_t（P4） | (1,T,T,T,0), T=4t+3 | T²(T+3)/2 | §6.3 pp39–40、式(51) |
+| Theorem1.8（P5） | (1,120t,120t,0,0,0) | 7200t² | §6.4 p41、式(56) |
+| Theorem1.9・Proposition6.4（P^n） | (1,mt,mt,0,…,0) | m²t²/2 | §6.5 pp41–42 |
+
+Theorem1.7のF_tでは、選んだ横断模型のbc−2p3=−T²(T+2)が既に非零であり、Chenの点ごとの長さの必要条件にも反する。他の三つの族はbc=2p3を満たすので、長さの必要条件だけでは除外できず、商写像・4生成元に依存する障害が必要になる。
+
+**既知・今回の成果・未確認を分ける。** 点特異点の長さの必要条件、4生成元から第1 syzygyを使う平滑化障害の最小例、Krullの高さ定理は既知である。今回の寄与候補は、Tiplerの指定構成の横断加群を明示的に同定し、上記の族を全パラメータ・任意の平坦DVR変形について一括して排除する適用である。この具体的適用と同じ結論を述べた一次資料は今回の検索では見つからなかったが、新規性は未確定とする。Tiplerの存在定理やChern計算とは矛盾せず、一般のHartshorne予想・同じChern類をもつ別の層・別の商写像の平滑化は残る。
 
 ## Cohomology・syzygy・monad
 
@@ -65,4 +154,4 @@ c(E_t)=1+(2mt+1)H+(m^2t^2+2mt)H^2
 
 ## 主原稿の新規性を確認する次の範囲
 
-Atiyah縮約・一方向接続についてLuk–Yauとの直接の依存関係を明示した上で、射影中心に依存する一次厚化類と二中心判定の正確な既出範囲を確認する。Kempf、Mohan Kumar、Coandă–Trautmannの有限段階の精密化、Lefschetz/Jordan型とcohomology module、冪引き戻しnull-correlationの既存研究も引き続き照合する。法線係数による分裂次数と安定束の不可視な延長は、既存のモナド変形論・ghostの一般論と重複する部分を区別する。高次元への次の接続候補はTiplerの余次元3の商をもつtoric層の変形障害と、Malaspina–Raoのn≥4k境界である。原稿に完全証明を書いたことや検索で一致する題名がなかったことを、新規性の証明としない。
+現在の主な照合対象は、Tiplerの指定構成への局所障害の一括適用とChen Lemma3.10との関係である。5生成元以上の商写像や別のelementary injectionの経路へ進む際には、Chenの平滑化可能な模型とPerrinの必要条件を最初に比較する。Atiyah縮約・二中心判定、Kempf型有限段階の精密化、法線係数による分裂次数と不可視な拡大についても、既知の一方向接続・モナド変形論・ghostの一般論との差を保持する。Malaspina–Raoのn≥4k境界は別の接続候補として残る。原稿に完全証明を書いたことや検索で一致する題名がなかったことを、新規性の証明としない。

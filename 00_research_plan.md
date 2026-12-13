@@ -1,56 +1,58 @@
 # Hartshorne 分解予想：現行研究方針
 
-2026-12-13 / v2.0
+2026-12-13 / v2.1
 
 ## 研究固有の目標と評価
 
 最上位目標は、標数0の代数閉体上の P^n、n≥7 の階数2ベクトル束の分解予想の完全解決である。P5/P6、完全交叉、非安定束、独立した幾何学的成果も重要性・新規性・実現可能性によって選ぶ。
 
-**現在は新しい次元範囲・Chern類範囲の分解を得ていない。** 有限厚化の精密化やP2のghostの計算だけでは、高次元rank2束の存在を狭める接続がなかった。この欠落を今後の判断基準とする。一般モナドへの形式的な拡張や算術候補の追加列挙を、それ自体では最優先にしない。
+**新しい次元範囲・Chern類範囲の分解は得ていない。一方、Tiplerの指定したflagに沿う明示的なトーリック候補は、全パラメータ・全次元で平滑化不能と証明した。** 余次元3の一般点での最小解消のBetti数が(4,3,1)であり、その最終列の三成分は四次元の全空間でExtの欠陥を消せない。非同変変形・分岐したパラメータも排除する。この局所機構はChenの既知の最小例と重なる。具体的なTipler構成への一括適用の新規性は未確定である。
 
-一般の一次法線方向は、モナドを使わずAtiyah類と一方向接続で扱える。標数0で非分解E/Pnなら H0(T(-1))→Ext1(E,E(-1)) が単射で、一次還元の分裂中心は高々一つ。完全な代数的証明を収録したが、その核心はLuk–Yau1993の既知原理であり、新しい一般分解定理とは主張しない。高次元でその核や二つの分裂中心を強制する幾何は未解決である。
+この到達点により、既に排除した一族の大域的Extを平滑化判定のために計算し続ける優先度は下がる。次は、局所的に平滑化可能な商写像を選び、余次元4以上のChern類の補正と両立させる。Chenの平方因子型の商を置いた大域模型ではc3=0になるがc4が残ることまで計算した。局所平滑化可能性、高次Chern消滅、大域平滑化を別々に検査する。
 
-c1=0,c2=4,H1(E(1))=0の安定E/P2について、全負捩りのghost空間、二重Yoneda積、形式的な延長は決定した。同じ二項解消のP3への大域化には長さ12の階数低下が残る。この構成の障害を全ての大域化の不存在へ拡大しない。旧目標の高い負捩り・Yoneda積の計算は閉じ、局所自由性そのものを研究する。
+有限厚化とP2のghostの主課題は決定済み。Atiyah縮約の単射性はLuk–Yauの既知原理の代数的帰結であり、二つの一次分裂中心を原予想の仮定だけから供給する部分は未解決である。形式近傍への延長だけでは高次元rank2束の実在性に接続しないため、一般モナドの形式的拡張や数値候補の追加列挙を最優先にしない。
 
 ## 到達点・確実性・正本
 
 | 項目 | 現在の状態 | 証明・詳細 |
 | --- | --- | --- |
-| 一方向接続と射影中心 | 非分解ならAtiyah縮約単射、h1 End(E)(−1)≥n+1。二つの一次分裂中心があれば分解。自己完結証明を独立点検。接続原理は既知、中心による定式化の独立新規性は未確認。 | 主原稿 `thm:atiyah-negative-injection`, `cor:two-centers-splitting` |
-| 有限厚化 | Jordan欠損、regularity上界、端階数1の交代形式モナドの正確な分裂次数、冪引戻しの全超平面・中心分類を保持。 | 主原稿 `thm:jet-defect`, `thm:normal-coefficient-depth` |
-| 全負捩りのghost | 上記c2=4開集合で dim G^1=12、dim G^2=4、G^a=0（a≥3）。二重積は零、G^1とG^2はSerre直交補。完全証明、独立点検済み。具体的計算の新規性未確認。 | 主原稿 `thm:all-negative-ghosts`, `prop:ghost-products-zero` |
-| 形式延長と大域化 | 全一次ghostが形式延長可能。同じ二項解消のP3への持上げは反射層でc3=12、最大小行列式のスキーム長12。別の局所自由延長の不存在は主張しない。 | 主原稿 `thm:ghost-reflexive-globalization` |
-| トーリック還元 | 半安定問題のsmoothabilityへの還元と全次元の特異候補はTiplerの既知結果。全候補の非平滑化も非安定束の分解も未解決。 | `notes/literature.md`, `notes/toric_smoothability.md` |
-| 余次元3局所模型 | 自由解消0→R→R³→R⁴→E→0と Ext1(E,R)=R/(x,y^b,z^c)、Ext2(E,R)=R/(x,y,z^p) を証明。Tipler Proposition6.2の幅(1,b,c,0,…)の構成とUσ3上で指標を保って同定した。全チャートの貼り合わせ・自己Ext・平滑化への応用は未完成。 | `notes/toric_smoothability.md` |
-| 平滑化のExt必要条件 | 非分解束へ平滑化する特殊ファイバーFはdim Ext1(F,F(−1))≥n+1。Atiyah縮約とperfect complexの半連続性の帰結。完全証明を収録したが、具体的候補を排除したとはしない。 | `notes/toric_smoothability.md` |
+| 最終syzygyの高さ障害 | 最終項が階数1、最終列がd成分で極大イデアルを根基とするd次元局所模型は、一変数の平坦な持上げで局所自由にならない。最上位Extは平坦に残存。完全証明・独立点検済み。局所機構は既知のChenの議論と重なる。 | 主原稿 `thm:last-syzygy-height`, `cor:local-model-nonsmoothable` |
+| Tiplerの明示的代表層 | Proposition6.2の指定flag、最初の幅(1,b,c)、p3≥1、残りの幅・高余次元修正任意の構成を排除。Theorems1.7–1.9の指定代表元を含む。同じChern類の全層の排除ではない。 | 主原稿 `thm:tipler-flag-nonsmoothable`, `cor:tipler-explicit-representatives` |
+| 局所自己Ext | 全b,c,p≥1で長さExt1=3bc+3p+min(c,p)、長さExt2=4p。全トーラス指標と完全列を証明し、19例の全指標を厳密検算。指標0はないが非同変一次変形はある。 | `notes/local_self_ext.md`, `computations/local_self_ext.py` |
+| 指定flagの大域模型 | 三つの正の幅の場合を飽和単項式イデアルJ_pの商の核として表示。全K0類とChern characterを導出・独立点検。 | `notes/toric_global_models.md` §1 |
+| 局所平滑化可能な置換候補 | Chenの既知の平方因子型商を大域化。c4=5ab(a−b−1)、c5=−ab(a−b−1)(10a−7b−7)を証明・独立点検。高余次元補正と局所平滑化の両立は未完成。 | `notes/toric_global_models.md` §§2–4 |
+| 一方向接続と射影中心 | 非分解ならAtiyah縮約単射、h1 End(E)(−1)≥n+1。二つの一次分裂中心があれば分解。自己完結証明を独立点検。接続原理は既知。 | 主原稿 `thm:atiyah-negative-injection`, `cor:two-centers-splitting` |
+| 有限厚化・全負ghost | Jordan欠損、法線係数、冪引戻しの分類を保持。c2=4の指定開集合ではdim G1=12、dim G2=4、G≥3=0、二重積零、G1とG2はSerre直交補。完全証明・独立点検、具体的新規性未確認。 | 主原稿 `thm:jet-defect`, `thm:normal-coefficient-depth`, `thm:all-negative-ghosts` |
+| 形式延長と大域化 | 全一次ghostが形式延長可能。同じ二項解消のP3への持上げは反射層でc3=12、階数低下スキームの長さ12。別の局所自由延長の不存在は主張しない。 | 主原稿 `thm:ghost-reflexive-globalization` |
+| 平滑化の負のExt必要条件 | 非分解束へ平滑化する特殊ファイバーFはdim Ext1(F,F(−1))≥n+1。既知原理の帰結。今回排除済みの一族に本条件を追加計算する必要はない。 | `notes/toric_smoothability.md` |
 | 算術・コホモロジー | Schwarzenberger条件の厳密算法、有限延長障害、既知syzygy判定を保持。数値的許容を束の実在性としない。 | 算術ノート、研究ノート、`computations/` |
 
 ## 優先する研究
 
-### A. トーリック候補の大域的な平滑化障害（主線）
+### A. 局所平滑化を保つトーリック修正（主線）
 
-Tiplerの還元により、半安定な原問題に実際につながる方向である。ただし「トーリック」と「同変変形のみ」を混同せず、全ての変形を扱う。
+Tiplerの還元はGieseker半安定な問題に限られる。全てのトーリック層を分類したわけではなく、非安定束の問題も残る。トーラス不変部分の剛性から全変形の剛性を推論しない。
 
-1. `notes/toric_smoothability.md` でTipler Proposition6.2の指定一族と同定した余次元3軌道上の模型を起点に、残る各chart、余次元4以上の修正、transition map、全重みを復元して大域的twistを決める。
-2. Ext(E,O)から先へ進み、sheaf Ext1(E,E)、sheaf Ext2(E,E)と局所から大域への写像を求める。まず全体のExt1(E,E(−1))の次元がn+1以上かを調べる。これは平滑化の必要条件で、トーラス不変部分やH1(End(E)(−1))だけで代用しない。Fitting idealで局所自由locusを記述する。
-3. 既知Chern障害を通過する一族の実際の形式変形全体で、特異台が消えないことを証明する。一次接空間の不足だけから高次やramified smoothingを排除しない。
-4. 到達基準は具体的な新しい非平滑化定理、または計算可能な完全な変形・局所自由locusの記述。局所模型の計算だけで止まる場合はその限界を記し、候補の無目的な量産へ移らない。
+1. `notes/toric_global_models.md` の平方因子型を起点にする。F=coker(x0,x1^b,x2^(2a))、C=ker(F→O_Z(2a))、Z=V(x0,x1^b,x2^a)。余次元3の横断模型はChenにより平滑化可能でBetti数(5,4,1)。既に排除した第一生成元からの商とは異なる。
+2. b=2aの安定系列ではc4=−10a²(a+1)。余次元4の商のcycle class p4 H^4 による補正にはp4=(5/3)a²(a+1)が必要。まずa=3、p4=60で、実際の商写像とその核の自由解消を求める。数値だけで存在・平滑化可能性を主張しない。
+3. 高余次元修正で最終syzygyの高さ障害を再び作らないかを先に判定する。局所平滑化を保つChern補正が不可能なら、その仮定を明示した排除定理を目指す。候補が残る場合にのみ、非同変な局所変形の貼り合わせ・大域Ext・障害写像を計算する。
+4. 到達基準は、局所平滑化可能な型を含む新しい幾何学的排除、または具体的候補の完全な変形・局所自由locusの記述。既に排除済みのflag型のパラメータ列挙を増やさない。
 
 ### B. 高次元の階数2に固有の消滅・syzygy（並行）
 
-1. Malaspina–Raoの孤立cohomology排除はn≥4kであり、P7のk=2はその外側に残る。H3_*=H4_*=0の場合について、n=8の証明が止まる項を特定し、rank2自己双対性で制御できるか調べる。既知定理をn=7へ無条件に適用しない。
-2. Atiyah縮約の単射性は、h1 End(E)(−1)<n+1という上界が得られれば分解を与える。ただし現時点ではrank2・n≥7だけからその上界を得ていない。既知のLuk–Yau・Mohan Kumar判定を再証明するだけの作業は増やさない。
-3. 非安定束は独立に未解決。古い分解証明のギャップを無視して半安定の場合へ還元しない。完全交叉側の既知低次数結果を使うときはambient次元と部分多様体の次元を照合する。
+1. Malaspina–Raoの孤立cohomology排除はn≥4kで、P7のk=2はその外側に残る。H3_*=H4_*=0の場合にn=8の証明が止まる項を特定し、rank2自己双対性で制御できるかを調べる。
+2. h1 End(E)(−1)<n+1という上界は分解を与えるが、rank2・n≥7だけからその上界は得ていない。既知のLuk–Yau・Mohan Kumar判定の再証明だけを増やさない。
+3. 非安定束は独立に未解決。古い分解証明のギャップを無視して半安定の場合へ還元しない。完全交叉側の定理ではambient次元と部分多様体の次元を照合する。
 
-### C. 現行原稿の寄与の確定（補助）
+### C. 原稿の寄与と公表価値（補助）
 
-主稿 `papers/hartshorne.tex` は「射影空間上の負の自己延長と有限厚化」。一般の接続原理は既知の入力、具体的な中心・有限厚化・ghost・大域化の記述は新規性確認前の成果として区別する。有効な旧証明は保持するが、P2のChern類や例を増やすことだけを研究目的にしない。単独の公表価値が確認できるまで新たな論文へ分割しない。
+主稿 `papers/hartshorne.tex` は「射影空間上の局所自由性と延長の障害」。最終syzygyの障害とTipler構成への適用を中心に置き、既存の有限厚化・中心・ghostの証明を保持する。局所原理はChenと重なることをIntroductionで明記する。全パラメータへの具体的適用の独立新規性と、原稿全体を一つの論文にまとめる価値は未確定である。公表単位が明確になるまで、同じ証明を複製した別論文は作らない。
 
 ## 再開・検証
 
-本書とAGENTS.mdを読み、主線Aは `notes/toric_smoothability.md`、一般の知識は `notes/research_notes.md`、一次資料は `notes/literature.md` へ進む。詳細な証明は主原稿の定理ラベルを正本とする。
+本書とAGENTS.mdを読み、主線Aは `notes/toric_smoothability.md` と `notes/toric_global_models.md`、自己Extは `notes/local_self_ext.md`、その他の知識は `notes/research_notes.md`、一次資料は `notes/literature.md` へ進む。主定理の証明は主原稿のラベルを正本とする。
 
-算術とJordan欠損は `python computations/schwarzenberger.py --verify` と `python computations/jet_defects.py --verify`。局所Extは `python computations/local_ext_models.py --verify`。組版はルートで `latexmk`。日本語LuaLaTeX・latexmk・BibTeX、PDFとSyncTeXはbuild/。具体的な今回の検証範囲と未実行事項はREADMEの検証欄を参照する。形式証明器による確認はしていない。
+計算と組版の手順・実行済み範囲はREADMEと `computations/README.md` に記す。日本語LuaLaTeX・latexmk・BibTeXを使用し、PDFとSyncTeXはbuild/。原稿の証明、独立点検、有限計算、組版、GitHub保存、hub更新は別の状態である。形式証明器による確認はしていない。
 
 ## 一般原則と保存許可（研究固有の計画とは独立）
 
