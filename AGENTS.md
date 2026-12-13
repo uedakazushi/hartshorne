@@ -14,9 +14,10 @@
 - 最終syzygyによる局所障害はChenの既知の最小例と同じ機構。一般原理の新発見とはしない。具体的なTipler構成への全パラメータの適用の新規性は未確認。同じChern類の全層や全ての商写像を排除したと書かない。
 - Chenの平方因子型商は既知の局所平滑化可能な模型。斉次化した族もn≥4の安定系列では余次元4の欠陥を残す。Chern補正後の商をTor2の比較写像で選別する。高さ障害を通過する場合を平滑化可能と呼ばない。局所平滑化・高次Chern消滅・大域平滑化を区別する。
 - c4=−5·length Ext2という式は今回の平方因子型に限定する。一般の安定反射層でc4=−21、length Ext2=4という反例がある。ChenLocalChern2026の局所Chern定理は三次元・孤立点・torsion-free族に限り、四次元切断で生じる有限長torsionを捨てて適用しない。
+- HM束と同じChern類(−1,4,0,0)の非平滑化層を構成し、固定Hilbert多項式の全torsion-free Giesekerモジュライの可約性を証明した。局所自由な層だけのモジュライ、既約性と連結性を区別する。具体的新規性・成分次元・成分分類は未確認。次はTor2比較が零の商を調べる。
 - Atiyah縮約の単射性はLuk–Yauの既知原理の代数的帰結として位置づける。新しい一般分解定理と宣伝しない。二つの分裂中心の存在を仮定なしに供給したとはしない。
 - c2=4の全負twist ghostと二重積の課題は原稿で決定済み。同じ二項解消のc3=12はその構成の障害であり、束や一次拡大類に対する全ての大域化の不存在ではない。
-- 主原稿の分割ソースは `papers/sections/`。主原稿 `papers/hartshorne.tex` は本文を保持する。トーリック研究の入口は `notes/toric_smoothability.md`、局所自己Extは `notes/local_self_ext.md`、大域模型と次の候補は `notes/toric_global_models.md`。
+- 主原稿の分割ソースは `papers/sections/`。主原稿 `papers/hartshorne.tex` は本文を保持する。トーリック研究の入口は `notes/toric_smoothability.md`、局所自己Extは `notes/local_self_ext.md`、大域模型は `notes/toric_global_models.md`、余次元4の商と次の候補は `notes/codimension_four_modifications.md`。
 
 ## 正本と保存許可
 

@@ -199,3 +199,208 @@ $\mathcal C_\lambda\simeq\mathcal O(a+1)\oplus\mathcal O(2a-1)$となる．
 $\delta>0$の三次元の場合はChenの局所平滑化の斉次化であり，
 高次元の非分解束の構成ではない．
 \end{remark}
+
+\subsection{余次元4の商に対するTor判定}
+
+$R=K[x,y,z,w]_{(x,y,z,w)}$，$X=x$，$Y=y^b$，$Z=z^a$とする．
+$C$は上の特殊ファイバーの横断加群とし，生成元をこの小節では
+\[
+ v_0=g_0,\quad v_1=g_1,\quad v_2=Xg_2,\quad
+ v_3=Yg_2,\quad v_4=Zg_2
+\]
+の順に並べる．これは行列\eqref{eq:homogeneous-chen-matrix}の行の順序を
+逆にしたもので，最小解消のBetti数は$(5,4,1)$である．
+$1\leq s\leq b$，$1\leq q\leq a$，$r\geq1$として
+\[
+ T=R/(x,y^s,z^q,w^r),\qquad U=y^{b-s},\quad V=z^{a-q}
+\]
+と置く．非零の定数ベクトル$(\lambda_0,\ldots,\lambda_4)\in K^5$は，
+$v_i\mapsto\lambda_i$によって全射$C\to T$を与える．
+実際，$C$の全ての関係の係数は$T$上で零である．
+その核を$D_T$と書く．
+
+\begin{theorem}[商の第二Torによる平滑化障害]
+\label{thm:codim-four-tor-obstruction}
+$\rho_i$を$\operatorname{Tor}_i^R(C,K)\to
+\operatorname{Tor}_i^R(T,K)$の階数とする．このとき
+\[
+ \beta(D_T)=(8-\rho_1,\ 10-\rho_1-\rho_2,\ 5-\rho_2,\ 1),
+ \qquad \operatorname{Ext}^3_R(D_T,R)\simeq T.
+\]
+また$\rho_2=1$であるための必要十分条件は
+\[
+ (\lambda_2\neq0\ \text{かつ}\ s=b, q=a),\quad
+ (\lambda_3\neq0\ \text{かつ}\ q=a),\quad
+ (\lambda_4\neq0\ \text{かつ}\ s=b)
+\]
+の少なくとも一つが成立することである．
+$\rho_2=1$なら$D_T$は任意のDVR上の変形で局所自由な加群へ平滑化しない．
+\end{theorem}
+
+\begin{proof}
+$(x,y^s,z^q,w^r)$のKoszul解消の一次基底を$e_x,e_y,e_z,e_w$とし，
+$d(e_i\wedge e_j)=f_i e_j-f_j e_i$の符号規約を用いる．
+$C$の解消からこのKoszul解消への比較写像の一次部分は，四つの列
+\[
+ \begin{split}
+ &\lambda_4Ue_y-\lambda_3Ve_z,\quad
+ -\lambda_4e_x+\lambda_2Ve_z,\\
+ &\lambda_3e_x-\lambda_2Ue_y,\quad
+ \lambda_0e_x+\lambda_1Ue_y+\lambda_4Ve_z
+ \end{split}
+\]
+で与えられる．これに最終列$(X,Y,Z,0)^t$を掛けると，
+\[
+ \lambda_2UV\,e_y\wedge e_z
+ -\lambda_3V\,e_x\wedge e_z
+ +\lambda_4U\,e_x\wedge e_y
+\]
+のKoszul微分を得る．従ってこの元が比較写像の二次部分となる．
+剰余体に還元すれば，三つの外積基底は独立であるため，記載した条件が得られる．
+
+$0\to D_T\to C\to T\to0$のTor長完全列を用いる．
+$C$のBetti数は$(5,4,1)$，$T$のそれは$(1,4,6,4,1)$であり，
+$C\otimes K\to T\otimes K$の階数は1なので，次元の比較から上の式を得る．
+また$\operatorname{pd}_R C=2$より，双対の長完全列と完全交叉の双対性から
+\[
+ \operatorname{Ext}^3_R(D_T,R)
+ \simeq\operatorname{Ext}^4_R(T,R)\simeq T
+\]
+となる．
+
+$\rho_2=1$なら最小解消の最後は$R\to R^4$である．
+その列の成分が生成するイデアルを$J$とすると，
+$R/J\simeq\operatorname{Ext}^3_R(D_T,R)\simeq T$なので
+$J=\operatorname{ann}T=(x,y^s,z^q,w^r)$である．
+このイデアルは極大イデアルを根基とする．
+定理\ref{thm:last-syzygy-height}を$d=q=4$として適用して結論する．
+\end{proof}
+
+\begin{remark}
+座標射影の場合，$v_0,v_1$からの商は常に$\rho_2=0$である．
+$v_2,v_3,v_4$からの商では，それぞれ$(s,q)=(b,a)$，$q=a$，$s=b$が
+上の障害を発生させる条件となる．
+$a,b>1$で$T=R/(x,y,z,w^r)$なら全ての座標射影で$\rho_2=0$となる．
+この場合の最終列は5成分であり，高さの議論だけでは平滑化を排除できない．
+これは平滑化の構成や存在証明ではない．
+\end{remark}
+
+\subsection{Horrocks--Mumford束と同じChern類を持つ非平滑化層}
+
+\begin{theorem}
+\label{thm:hm-chern-nonsmoothable}
+$\mathbb P^4$上に，Chern類
+\[
+ (c_1,c_2,c_3,c_4)=(-1,4,0,0)
+\]
+を持つslope-stableな階数2トーリックtorsion-free層$\mathcal E$で，
+任意のDVR上の変形によってもベクトル束へ平滑化しないものがある．
+そのHilbert多項式は
+\[
+ P(t)=\frac{t^4+8t^3-t^2-68t-60}{12}
+\]
+であり，正規化したHorrocks--Mumford束と一致する．
+\end{theorem}
+
+\begin{proof}
+$a=2,b=4$とし，
+\[
+ 0\longrightarrow\mathcal O\xrightarrow{(x_0,x_1^4,x_2^4)^t}
+ \mathcal O(1)\oplus\mathcal O(4)^2
+ \longrightarrow\mathcal F\longrightarrow0
+\]
+と，上の第三成分からの平方因子型の商の核
+\[
+ \mathcal C=\ker\left(\mathcal F\longrightarrow
+ \mathcal O_{V(x_0,x_1^4,x_2^2)}(4)\right)
+\]
+を取る．さらに
+\[
+ W=V(x_0,x_1^2,x_2^2,x_3^5)\subset\mathbb P^4
+\]
+と置く．生成元$Yg_2=x_1^4g_2$は，$P_0$の$\mathcal O(2a-b)=\mathcal O$成分に
+対応する．この成分から$\mathcal O_W$への自然な全射を取り，その他の成分を零へ送る．
+対応する関係は$-Z$と$X$であり，いずれも$\mathcal O_W$上で零となるため，
+全射$\mathcal C\to\mathcal O_W$が定義される．その核を$\mathcal D$とし，
+$\mathcal E=\mathcal D(-5)$と置く．全ての写像は単項式で与えられるので，
+適切な線形化の下でこれらはトーリック層である．
+
+$\ell W=20$であり，命題\ref{prop:square-fourth-chern}から
+\[
+ (c_1,c_2,c_3,c_4)(\mathcal C)=(9,24,0,-120)
+\]
+となる．長さ20の商を取ると$c_4$は120増え，その他のChern類は変わらない．
+従って$\mathcal D$のChern類は$(9,24,0,0)$であり，$-5$で捩ると
+$\mathcal E$のChern類は$(-1,4,0,0)$となる．Riemann--Roch公式から表示した$P(t)$を得る．
+
+安定性も直接分かる．$\mathcal F(-5)$は$c_1=-1$の階数2反射層であり，
+上の解消から$H^0(\mathcal F(-5))=0$である．
+もし傾き$-1/2$以上の階数1部分層があれば，反射包を取ることで
+ある$d\geq0$について$\mathcal O(d)\to\mathcal F(-5)$という非零写像が得られる．
+非零の次数$d$の切断を掛けると$H^0(\mathcal F(-5))\neq0$となり矛盾する．
+従って$\mathcal F(-5)$はslope-stableである．
+$\mathcal E\subset\mathcal F(-5)$は同じ階数と第一Chern類を持つので，
+$\mathcal E$もslope-stableである．
+
+$P=[0:0:0:0:1]$で局所化すると，商は
+$T=R/(x,y^2,z^2,w^5)$，$v_3\mapsto1$である．
+定理\ref{thm:codim-four-tor-obstruction}の$q=a=2$という条件が成立するので，
+$\rho_2=1$である．さらに一次比較写像の還元の階数は2だから，
+$\mathcal D_P$の最小Betti数は$(6,7,4,1)$となる．
+最終列の四成分が生成するイデアルは$(x,y^2,z^2,w^5)$であり，
+高さ障害によって平滑化は不可能である．捩りは局所的な加群を変えない．
+
+Horrocks--Mumford束$\mathcal H$は
+$c(\mathcal H)=1+5H+10H^2$を持ち，$H^0(\mathcal H(-3))=0$である
+\cite[\S2, p.~70; \S4, (4.5), p.~73]{HorrocksMumford1973}．
+従って$\mathcal H(-3)$は安定束でChern類$(-1,4,0,0)$を持ち，同じHilbert多項式となる．
+\end{proof}
+
+\begin{corollary}[固定Hilbert多項式のモジュライの可約性]
+\label{cor:hm-moduli-reducible}
+体を$\mathbb C$とする．$\mathbb P^4$上の$\mathcal O(1)$に関する
+Gieseker半安定torsion-free層で，定理\ref{thm:hm-chern-nonsmoothable}の
+Hilbert多項式を持つもののモジュライ空間$M$は可約である．
+局所自由な層の開集合を$U\subset M$とすると，構成した点$[\mathcal E]$は
+$\overline U$に属さない．特に$[\mathcal E]$を通る全ての既約成分は$U$と交わらない．
+\end{corollary}
+
+\begin{proof}
+固定したHilbert多項式は階数2，$c_1=-1$を指定する．
+Gieseker半安定なら傾き半安定であり，階数1部分層の傾きは整数なので
+$-1/2$に等しくならない．従って全ての点は傾き安定，特にGieseker安定である．
+安定層のモジュライはQuotスキームの開集合$Q^s$の幾何学的なgood quotient
+$\pi:Q^s\to M$として構成できる\cite[Theorem~1.21]{Simpson1994}．
+Quot上には実際の平坦な普遍商があり，$\pi^{-1}(U)$は開集合となる．
+局所自由性の開性と$\mathbb P^4$の固有性，および商の性質から，$U$も開である．
+
+$[\mathcal E]\in\overline U$と仮定する．
+$\overline{\pi^{-1}(U)}$は群不変な閉集合なので，その像は閉集合で$U$を含む．
+従って，この閉包内に$\pi(q)=[\mathcal E]$を満たす点$q$がある．
+安定性により，$q$での普遍商のファイバーは$\mathcal E$と同型である．
+この点を通り一般点が$\pi^{-1}(U)$に属する整曲線を取り，正規化して当該点で局所化する．
+普遍商を引き戻すと，特殊ファイバーが$\mathcal E$，一般ファイバーが束である
+DVR上の平坦族が得られ，定理\ref{thm:hm-chern-nonsmoothable}に反する．
+
+もし$[\mathcal E]$を通る既約成分が$U$と交われば，その交わりは成分内で稠密であるため，
+$[\mathcal E]\in\overline U$となって矛盾する．一方，Horrocks--Mumford束により
+$U\neq\varnothing$なので，$M$は少なくとも二つの既約成分を持つ．
+\end{proof}
+
+\begin{remark}
+上の可約性は，安定なベクトル束だけをパラメータ化する開集合についての
+既約性・次元の主張とは異なる．例えばManolacheのProposition~2は
+Horrocks--Mumford束の軌道に沿う安定束の成分の滑らかさと次元24を扱う
+\cite{Manolache1985}．本稿の具体的なtorsion-free層と，
+全Giesekerモジュライの可約性の独立新規性は未確認である．
+連結成分の個数，既約成分の次元，成分の完全分類はここでは求めていない．
+\end{remark}
+
+\begin{example}[補正量60の高次元模型]
+$a=3,b=6$とし，$n\geq4$で
+$W=V(x_0,x_1^5,x_2^3,x_3^4)$を取る．$Yg_2\mapsto1$による
+$\mathcal C\to\mathcal O_W$の核はslope-stableで，
+$(c_1,c_2,c_3,c_4)=(13,48,0,0)$を持つ．
+$W$のサイクルは$60H^4$であり，$q=a=3$なので同じTor判定により平滑化不能である．
+$n\geq5$で第五以上のChern類の消滅を主張するものではない．
+\end{example}

@@ -1,6 +1,6 @@
 # 一次資料・適用範囲・新規性の確認
 
-2026-12-13 / v2.1。以下は実際に確認した資料と、その限界である。分野全体の調査完了や新規性確定を意味しない。
+2026-12-13 / v2.2。以下は実際に確認した資料と、その限界である。分野全体の調査完了や新規性確定を意味しない。
 
 ## 原点と近年の状況
 
@@ -131,6 +131,19 @@ Theorem1.7のF_tでは、選んだ横断模型のbc−2p3=−T²(T+2)が既に�
 
 **既知・今回の成果・未確認を分ける。** 点特異点の長さの必要条件、4生成元から第1 syzygyを使う平滑化障害の最小例、Krullの高さ定理は既知である。今回の寄与候補は、Tiplerの指定構成の横断加群を明示的に同定し、上記の族を全パラメータ・任意の平坦DVR変形について一括して排除する適用である。この具体的適用と同じ結論を述べた一次資料は今回の検索では見つからなかったが、新規性は未確定とする。Tiplerの存在定理やChern計算とは矛盾せず、一般のHartshorne予想・同じChern類をもつ別の層・別の商写像の平滑化は残る。
 
+## 平方因子型、四次元の修正、Horrocks–Mumfordデータ
+
+Chen2026 Proposition3.1・3.5の局所行列は既知である。本研究ではその行列の次数をそろえて射影空間上の平坦族とし、n≥4で残るExt層・Fittingイデアルを計算した。c4=−5ab(b+1−a)はこの具体的な複体の公式であり、全反射層の公式ではない。一般化を妨げる明示的反例は [反射層ノート](fourfold_reflexive_counterexample.md) にある。
+
+ChenLocalChern2026のDefinition2.1、Theorem2.3、Corollary2.5は**三次元の孤立点特異性を持つtorsion-free層の族**に対する局所第三Chern類を扱う。四次元の曲線特異台と有限長修正へそのまま適用できない。§4.2、Lemma4.8の自己双対複体の議論も確認した。四次元では有限長修正Tとその双対Ext4(T,R)の長さが相殺し、この整数障害は補正を検出しない。また横断切断D/wDにはann_T(w)という有限長torsionが生じるため、そのtorsion-free商だけの負のc3で元のDを排除する議論は成立しない。具体式は [余次元4の修正ノート](codimension_four_modifications.md) を参照する。
+
+- **G. Horrocks and D. Mumford**, *A rank 2 vector bundle on P4 with 15,000 symmetries*, Topology12 (1973),63–81, DOI [10.1016/0040-9383(73)90022-0](https://doi.org/10.1016/0040-9383(73)90022-0)。[Mumford公開の原典PDF](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1973a--Rk2BdleP%5E4-NC.pdf)の§2 pp67–70で局所自由なrank2束Hの構成、p70でc(H)=1+5H+10H²を確認。§4、式(4.5) p73および表p74でH0(H(n))=0（n≤−2）を確認した。従ってH(−3)はslope-stableでChern類(−1,4,0,0)を持つ。本研究の非平滑化層と同じHilbert多項式を持つbundle locusが非空であることへの入力であり、束の構成を本研究の成果としない。
+- **C. T. Simpson**, *Moduli of representations of the fundamental group of a smooth projective variety I*, Publ.Math.IHÉS79 (1994),47–129。[原典PDF](https://www.numdam.org/article/PMIHES_1994__79__47_0.pdf)のTheorem1.21 pp71–72、Lemma1.24と(4)・(5)の証明p73を直接確認。固定Hilbert多項式の射影的モジュライ、Quotのgood quotient、安定部分の幾何学的商、étale局所的な普遍層を与える。今回の可約性の証明はQuot上の普遍商と曲線選択を使い、coarse moduli全体に普遍層があるとは仮定しない。
+- **N. Manolache**, *On the normal bundle to abelian surfaces embedded in P4(C)*, INCREST Preprint Series in Mathematics34/1985, June1985。[著者機関の原稿](https://imar.ro/~increst/1985/34_1985.pdf)のProposition2、印刷p9（PDF第11頁）を確認。HM束を含む**安定ベクトル束の**モジュライ成分が24次元でHM軌道に沿って滑らかであること、軌道も24次元であることを述べる。全torsion-free Giesekerモジュライの既約性の主張ではない。刊行書誌は未確認なので原稿として引用する。
+- **W. Decker**, *Das Horrocks–Mumford-Bündel und das Modul-Schema für stabile 2-Vektorbündel über P4 mit c1=−1,c2=4*, Math.Z.188 (1984),101–110, DOI [10.1007/BF01163877](https://doi.org/10.1007/BF01163877)。出版社書誌を確認したが本文は購読壁により未取得。DOI末尾BF01163878は末尾p110の訂正追記であり、本文を読んだことにしない。Decker–SchreyerのHM束の一意性に関する仕事も関連するが、その全証明の確認は残る。
+
+本研究ではa=2,b=4の平方因子型からW=V(x0,x1²,x2²,x3⁵)への商を取り、その核の−5捩りが安定・Chern類(−1,4,0,0)・非平滑化であることを証明した。これにより**全torsion-free層の固定Hilbert多項式のGiesekerモジュライが可約**であることが従う。上記の安定束の開部分についての結果とは対象が異なる。この具体的層・非平滑化・可約性と一致する先行結果は今回確認した一次資料には見つからなかったが、新規性は未確認のままとする。原稿の証明と先行研究上の新規性を区別する。
+
 ## Cohomology・syzygy・monad
 
 - **G. Horrocks**, *Vector bundles on the punctured spectrum of a local ring*, Proc.LMS(3)14 (1964),689–713, DOI [10.1112/plms/s3-14.4.689](https://doi.org/10.1112/plms/s3-14.4.689)。出版社の書誌を確認。全中間cohomologyの消滅による分解判定を使用し、その具体的使用はCoandă–Trautmann p2でも確認した。原典の全証明を今回読み直したとはしない。
@@ -154,4 +167,4 @@ Theorem1.7のF_tでは、選んだ横断模型のbc−2p3=−T²(T+2)が既に�
 
 ## 主原稿の新規性を確認する次の範囲
 
-現在の主な照合対象は、Tiplerの指定構成への局所障害の一括適用とChen Lemma3.10との関係である。5生成元以上の商写像や別のelementary injectionの経路へ進む際には、Chenの平滑化可能な模型とPerrinの必要条件を最初に比較する。Atiyah縮約・二中心判定、Kempf型有限段階の精密化、法線係数による分裂次数と不可視な拡大についても、既知の一方向接続・モナド変形論・ghostの一般論との差を保持する。Malaspina–Raoのn≥4k境界は別の接続候補として残る。原稿に完全証明を書いたことや検索で一致する題名がなかったことを、新規性の証明としない。
+現在の主な照合対象は、HM束と同じHilbert多項式を持つ全torsion-freeモジュライの可約性、余次元4の商のTor判定、およびTiplerの指定構成への局所障害の一括適用である。HM束だけを分類する結果と、全torsion-free層のモジュライの成分を分類する結果を区別する。新しい商写像へ進む際には、Chenの平滑化可能な模型とPerrinの必要条件を比較し、次元と特異台の仮定を照合する。Atiyah縮約・二中心判定、Kempf型有限段階の精密化、法線係数による分裂次数と不可視な拡大についても、既知の一方向接続・モナド変形論・ghostの一般論との差を保持する。Malaspina–Raoのn≥4k境界は別の接続候補として残る。原稿に完全証明を書いたことや検索で一致する題名がなかったことを、新規性の証明としない。
