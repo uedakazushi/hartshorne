@@ -21,7 +21,8 @@ c1=0,c2=4,H1(E(1))=0の安定E/P2について、全負捩りのghost空間、二
 | 全負捩りのghost | 上記c2=4開集合で dim G^1=12、dim G^2=4、G^a=0（a≥3）。二重積は零、G^1とG^2はSerre直交補。完全証明、独立点検済み。具体的計算の新規性未確認。 | 主原稿 `thm:all-negative-ghosts`, `prop:ghost-products-zero` |
 | 形式延長と大域化 | 全一次ghostが形式延長可能。同じ二項解消のP3への持上げは反射層でc3=12、最大小行列式のスキーム長12。別の局所自由延長の不存在は主張しない。 | 主原稿 `thm:ghost-reflexive-globalization` |
 | トーリック還元 | 半安定問題のsmoothabilityへの還元と全次元の特異候補はTiplerの既知結果。全候補の非平滑化も非安定束の分解も未解決。 | `notes/literature.md`, `notes/toric_smoothability.md` |
-| 余次元3局所模型 | 自由解消0→R→R³→R⁴→E→0と Ext1(E,R)=R/(x,y^b,z^c)、Ext2(E,R)=R/(x,y,z^p) を証明。Tiplerの大域構成との同一視・変形への応用は未完成。 | `notes/toric_smoothability.md` |
+| 余次元3局所模型 | 自由解消0→R→R³→R⁴→E→0と Ext1(E,R)=R/(x,y^b,z^c)、Ext2(E,R)=R/(x,y,z^p) を証明。Tipler Proposition6.2の幅(1,b,c,0,…)の構成とUσ3上で指標を保って同定した。全チャートの貼り合わせ・自己Ext・平滑化への応用は未完成。 | `notes/toric_smoothability.md` |
+| 平滑化のExt必要条件 | 非分解束へ平滑化する特殊ファイバーFはdim Ext1(F,F(−1))≥n+1。Atiyah縮約とperfect complexの半連続性の帰結。完全証明を収録したが、具体的候補を排除したとはしない。 | `notes/toric_smoothability.md` |
 | 算術・コホモロジー | Schwarzenberger条件の厳密算法、有限延長障害、既知syzygy判定を保持。数値的許容を束の実在性としない。 | 算術ノート、研究ノート、`computations/` |
 
 ## 優先する研究
@@ -30,8 +31,8 @@ c1=0,c2=4,H1(E(1))=0の安定E/P2について、全負捩りのghost空間、二
 
 Tiplerの還元により、半安定な原問題に実際につながる方向である。ただし「トーリック」と「同変変形のみ」を混同せず、全ての変形を扱う。
 
-1. `notes/toric_smoothability.md` の局所模型を、Tipler Proposition6.2の固定した一族のmultifiltrationから復元する。各chart、transition map、全重みを確認してから大域的twistを決める。
-2. Ext(E,O)から先へ進み、sheaf Ext1(E,E)、sheaf Ext2(E,E)と局所から大域への写像を求める。Fitting idealで局所自由locusを記述する。
+1. `notes/toric_smoothability.md` でTipler Proposition6.2の指定一族と同定した余次元3軌道上の模型を起点に、残る各chart、余次元4以上の修正、transition map、全重みを復元して大域的twistを決める。
+2. Ext(E,O)から先へ進み、sheaf Ext1(E,E)、sheaf Ext2(E,E)と局所から大域への写像を求める。まず全体のExt1(E,E(−1))の次元がn+1以上かを調べる。これは平滑化の必要条件で、トーラス不変部分やH1(End(E)(−1))だけで代用しない。Fitting idealで局所自由locusを記述する。
 3. 既知Chern障害を通過する一族の実際の形式変形全体で、特異台が消えないことを証明する。一次接空間の不足だけから高次やramified smoothingを排除しない。
 4. 到達基準は具体的な新しい非平滑化定理、または計算可能な完全な変形・局所自由locusの記述。局所模型の計算だけで止まる場合はその限界を記し、候補の無目的な量産へ移らない。
 
@@ -49,7 +50,7 @@ Tiplerの還元により、半安定な原問題に実際につながる方向�
 
 本書とAGENTS.mdを読み、主線Aは `notes/toric_smoothability.md`、一般の知識は `notes/research_notes.md`、一次資料は `notes/literature.md` へ進む。詳細な証明は主原稿の定理ラベルを正本とする。
 
-算術とJordan欠損は `python computations/schwarzenberger.py --verify` と `python computations/jet_defects.py --verify`。組版はルートで `latexmk`。日本語LuaLaTeX・latexmk・BibTeX、PDFとSyncTeXはbuild/。具体的な今回の検証範囲と未実行事項はREADMEの検証欄を参照する。形式証明器による確認はしていない。
+算術とJordan欠損は `python computations/schwarzenberger.py --verify` と `python computations/jet_defects.py --verify`。局所Extは `python computations/local_ext_models.py --verify`。組版はルートで `latexmk`。日本語LuaLaTeX・latexmk・BibTeX、PDFとSyncTeXはbuild/。具体的な今回の検証範囲と未実行事項はREADMEの検証欄を参照する。形式証明器による確認はしていない。
 
 ## 一般原則と保存許可（研究固有の計画とは独立）
 
