@@ -1,0 +1,329 @@
+% !TeX root = ../hartshorne.tex
+% 2026-12-13 / v0.1. Proofs checked; independent novelty unconfirmed.
+\section{全負捩りのghostと大域的局所自由性の障害}
+\label{sec:ghosts-globalization}
+
+この節では定理\ref{thm:ghost-dimension-twelve}の仮定の下で，
+全ての負の捩りについてghost空間を決定し，そのYoneda積を調べる．
+さらに一次ghostを全ての形式厚化へ延長する具体的な構成を与える．
+同じ構成を射影三次元空間全体へ延長すると反射層が得られるが，
+その第三Chern類と有限の階数低下スキームが局所自由性を妨げる．
+二項解消からの射の因数分解，ghostの合成の消滅，
+Eagon--Northcott複体は既知の道具である．
+以下の具体的な結論の独立した新規性は確認を要し，
+Hartshorne予想の新しい分解範囲を与えるものではない．
+
+以下，体は標数$0$の代数閉体とし，$X=\mathbb P^2$上の安定束$E$は
+\begin{equation}
+\label{eq:ghost-globalization-hypotheses}
+ \operatorname{rk}E=2,\qquad c_1(E)=0,\qquad c_2(E)=4,
+ \qquad H^1(E(1))=0
+\end{equation}
+を満たすとする．
+
+\subsection{二項解消と全負捩りの検出}
+
+\begin{lemma}[直線束による二項解消]
+\label{lem:ghost-two-term-resolution}
+$E$には完全列
+\begin{equation}
+\label{eq:ghost-two-term-resolution}
+ 0\longrightarrow A=\mathcal O_X(-3)^{\oplus2}
+ \xrightarrow{M}
+ B=\mathcal O_X(-2)^{\oplus2}\oplus\mathcal O_X(-1)^{\oplus2}
+ \xrightarrow{q}E\longrightarrow0
+\end{equation}
+が存在する．任意の$t\in\mathbb Z$について
+$H^0(B(t))\to H^0(E(t))$は全射である．
+\end{lemma}
+
+\begin{proof}
+定理\ref{thm:ghost-dimension-twelve}の証明中の
+\eqref{eq:ghost-evaluation-sequence}と
+\eqref{eq:ghost-evaluation-cokernel-resolution}から
+\[
+ 0\to\mathcal O_X(-1)^2\to E\to Q\to0,
+ \qquad
+ 0\to\mathcal O_X(-3)^2\to\mathcal O_X(-2)^2\to Q\to0
+\]
+を得る．第二の列の全射を第一の列に沿って引き戻した層$B'$には
+\[
+ 0\to\mathcal O_X(-1)^2\to B'\to\mathcal O_X(-2)^2\to0,
+ \qquad
+ 0\to\mathcal O_X(-3)^2\to B'\to E\to0
+\]
+という二つの完全列がある．
+$\operatorname{Ext}^1(\mathcal O_X(-2),\mathcal O_X(-1))
+=H^1(\mathcal O_X(1))=0$より第一の列が分裂し，所要の解消を得る．
+最後の全射性は$H^1(A(t))=0$から従う．
+\end{proof}
+
+\begin{definition}
+整数$a\geq1$に対し，$G_E^a$を，全ての$j,t\in\mathbb Z$について
+\[
+ H^j(E(t))\xrightarrow{\ \eta(t)\ }H^{j+1}(E(t-a))
+\]
+が零となる$\eta\in\operatorname{Ext}^1(E,E(-a))$の部分空間とする．
+特に$G_E^1=\mathcal G_E$である．
+\end{definition}
+
+\begin{theorem}[全負捩りのghost空間]
+\label{thm:all-negative-ghosts}
+解消\eqref{eq:ghost-two-term-resolution}から自然な完全列
+\begin{equation}
+\label{eq:negative-ghost-presentation}
+ 0\longrightarrow\operatorname{Hom}(B,E(-a))
+ \longrightarrow\operatorname{Hom}(A,E(-a))
+ \longrightarrow G_E^a\longrightarrow0
+\end{equation}
+が得られる．従って
+\begin{equation}
+\label{eq:all-negative-ghost-dimensions}
+ \dim G_E^a=
+ \begin{cases}
+  12,&a=1,\\
+  4,&a=2,\\
+  0,&a\geq3.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+まず，全ての$H^0$を零にする条件を調べる．
+$\eta:E\to E(-a)[1]$に対し，$\eta q=0$であることは，
+$B$の各直線束因子の生成切断で拡大を引き戻した類が零であることと同値である．
+補題\ref{lem:ghost-two-term-resolution}により全ての$H^0(E(t))$は
+これらの生成切断から得られるので，これは全ての$t$で
+$H^0(E(t))\to H^1(E(t-a))$が零であることと同値である．
+解消に$\operatorname{RHom}(-,E(-a))$を適用すると，そのような拡大類の空間は
+\[
+ \operatorname{coker}\bigl(
+ \operatorname{Hom}(B,E(-a))\to\operatorname{Hom}(A,E(-a))\bigr)
+\]
+となる．安定性と$a>0$から$\operatorname{Hom}(E,E(-a))=0$なので，
+この余核を定める写像は単射である．
+
+次に$H^1$から$H^2$への写像を調べる．
+$\det E\simeq\mathcal O_X$の自明化を選び，外積による交代形式で
+$E^\vee\simeq E$と同一視する．階数$2$では
+\[
+ \mathcal E nd(E)=\mathcal O_X\oplus\mathfrak{sp}(E),
+ \qquad T^\dagger=-T\quad(T\in\mathfrak{sp}(E))
+\]
+であり，$H^1(\mathcal O_X(-a))=0$である．
+従って交代随伴は$\operatorname{Ext}^1(E,E(-a))$上で$-1$として作用する．
+Serre双対性とcup積の整合性により
+\[
+ H^1(E(t))\longrightarrow H^2(E(t-a))
+\]
+の双対は，符号を除いて
+\[
+ H^0(E(a-t-3))\longrightarrow H^1(E(-t-3))
+\]
+である．これは$s=a-t-3$における$H^0(E(s))\to H^1(E(s-a))$である．
+従って全ての$H^0$上での消滅は全ての$H^1$上での消滅と同値である．
+それ以外のコホモロジー次数からの写像は次元の理由で零なので，
+\eqref{eq:negative-ghost-presentation}が従う．
+
+定理\ref{thm:ghost-dimension-twelve}の証明で得た消滅とRiemann--Rochより
+\[
+ h^0(E(t))=0\quad(t\leq0),\qquad
+ h^0(E(1))=2,\qquad h^0(E(2))=8
+\]
+である．従って
+\[
+ \dim G_E^a=
+ 2h^0(E(3-a))-2h^0(E(2-a))-2h^0(E(1-a))
+\]
+へ代入すれば\eqref{eq:all-negative-ghost-dimensions}を得る．
+\end{proof}
+
+\subsection{Yoneda積とSerre直交性}
+
+\begin{proposition}[二重ghostの消滅]
+\label{prop:ghost-products-zero}
+$a,b\geq1$，$\eta\in G_E^a$，$\theta\in G_E^b$ならば
+\begin{equation}
+\label{eq:ghost-products-zero}
+ \theta(-a)[1]\circ\eta=0
+ \quad\text{in }\operatorname{Ext}^2(E,E(-a-b)).
+\end{equation}
+また，Serre双対ペアリング
+\begin{equation}
+\label{eq:ghost-serre-pairing}
+ \operatorname{Ext}^1(E,E(-1))\times
+ \operatorname{Ext}^1(E,E(-2))
+ \longrightarrow\operatorname{Ext}^2(E,E(-3))
+ \xrightarrow{\operatorname{tr}}\Bbbk
+\end{equation}
+に関して$G_E^1$と$G_E^2$は互いの零化空間である．
+\end{proposition}
+
+\begin{proof}
+解消\eqref{eq:ghost-two-term-resolution}に付随する三角を
+\[
+ A\longrightarrow B\longrightarrow E\xrightarrow{\partial}A[1]
+\]
+と書く．$\eta q=0$なので，ある$u:A\to E(-a)$によって
+$\eta=u[1]\partial$と書ける．
+$\theta(-a)[1]$も全ての直線束の全てのshiftに関するghostであり，
+$A[1]$はそのような対象の直和なので
+$\theta(-a)[1]u[1]=0$となる．これが\eqref{eq:ghost-products-zero}である．
+この因数分解は二項解消を持つ対象に対する通常のghost lemmaの議論であり，
+新しい一般原理として主張するものではない．
+
+$\operatorname{Ext}^1(E,E(-1))$の次元は既に$16$と計算した．
+同様に
+\[
+ \chi(\mathcal E nd(E)(-2))=-16,\qquad
+ \operatorname{Hom}(E,E(-2))=
+ \operatorname{Hom}(E,E(-1))=0
+\]
+なので$\dim\operatorname{Ext}^1(E,E(-2))=16$である．
+安定性より$\operatorname{Hom}(E,E)=\Bbbk$であり，
+\eqref{eq:ghost-serre-pairing}はSerre双対性による完全ペアリングである．
+二重積の消滅から$G_E^1$と$G_E^2$は直交し，
+その次元の和が$12+4=16$であることから互いの零化空間に一致する．
+\end{proof}
+
+\subsection{形式的な延長と長さ12の特異スキーム}
+
+\begin{theorem}[一次ghostの大域的反射層による実現]
+\label{thm:ghost-reflexive-globalization}
+$H=\mathbb P^2\subset\mathbb P^3$を超平面とし，$H$上の$E$が
+\eqref{eq:ghost-globalization-hypotheses}を満たすとする．
+超平面方程式$h$と射影中心$p\notin H$を固定する．
+任意の$\eta\in G_E^1$について，$\mathbb P^3$上の階数$2$の反射層
+$\mathcal R_\eta$で，次を満たすものを構成できる．
+\begin{enumerate}
+ \item $\mathcal R_\eta$は$H$のZariski開近傍で局所自由であり，
+ $\mathcal R_\eta|_H\simeq E$である．固定した射影に関する
+ \[
+  0\to E(-1)\to\mathcal R_\eta|_{H_1}\to E\to0
+ \]
+ の拡大類は$\eta$である．特に$\eta$は全ての$H_k=(h^{k+1}=0)$へ
+ 両立的に延長できる．
+ \item 解消\eqref{eq:ghost-two-term-resolution}の行列$M$を用いて
+ \begin{equation}
+ \label{eq:ghost-global-matrix-resolution}
+ 0\to\mathcal O_{\mathbb P^3}(-3)^2
+ \xrightarrow{\widetilde M=M+h\Delta}
+ \mathcal O_{\mathbb P^3}(-2)^2\oplus\mathcal O_{\mathbb P^3}(-1)^2
+ \to\mathcal R_\eta\to0
+ \end{equation}
+ と表示できる．ここで$\Delta:A\to B(-1)$は$H$上の行列であり，
+ $M,\Delta$の係数を固定した射影に沿って引き戻している．
+ \item $\mathcal R_\eta$のChern類は
+ \[
+ c_1=0,\qquad c_2=4,\qquad c_3=12
+ \]
+ である．$\widetilde M$の最大小行列式で定義される階数低下スキーム$D_\eta$は
+ $H$と交わらない長さ$12$の零次元スキームであり，その台は
+ $\mathcal R_\eta$の非局所自由な点の集合と一致する．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:all-negative-ghosts}により$\eta$は
+$u:A\to E(-1)$の連結像である．
+解消\eqref{eq:ghost-two-term-resolution}を$-1$だけ捩り，
+$\operatorname{Hom}(A,-)$を適用する．
+\[
+ \operatorname{Ext}^1(A,A(-1))=H^1(\mathcal O_H(-1))^{\oplus4}=0
+\]
+なので，$u$は$\Delta:A\to B(-1)$へ持ち上がる．
+$\Delta$の$\mathcal O_H(-2)^2$に対応する上二行の成分は定数，
+$\mathcal O_H(-1)^2$に対応する下二行の成分は一次式である．
+従って$M+h\Delta$は\eqref{eq:ghost-global-matrix-resolution}に表示した
+次数を持つ斉次行列である．
+
+この行列を$h^2$を法として考える．射影による
+$\mathcal O_H$加群としての分解に従うと，二項複体の微分は
+\[
+ \begin{pmatrix}M&0\\\Delta&M\end{pmatrix}
+\]
+である．従ってそのコホモロジーの拡大類は
+$A\xrightarrow{\Delta}B(-1)\xrightarrow{q(-1)}E(-1)$の連結像であり，
+$\eta$に一致する．連結射の符号を反対に取る規約では，
+$\Delta$を$-\Delta$に替えて同じ結論を得る．
+
+次に大域的な余核を調べる．$H$上では$M$は部分束の埋込みなので，
+$\widetilde M$の階数低下スキーム$D_\eta$は$H$と交わらない．
+射影空間の正次元の閉部分集合は超平面と交わるため，
+$D_\eta$は零次元または空である．
+$\widetilde M$は生成点で単射であり，その核は局所自由層の階数$0$の部分層なので零である．
+従って\eqref{eq:ghost-global-matrix-resolution}は完全である．
+最大小行列式が一つでも単元となる開集合では写像は部分束の埋込みとなり，
+余核は局所自由である．逆に余核が局所自由なら完全列が局所的に分裂するため，
+写像の階数は$2$である．従って非局所自由な点の集合は$D_\eta$の台と一致する．
+
+有限集合$D_\eta$の各点$x$では，正則局所環
+$\mathcal O_{\mathbb P^3,x}$の次元は$3$である．
+上の長さ$1$の局所自由解消と深さ補題から
+$\operatorname{depth}(\mathcal R_{\eta,x})\geq2$となる．
+$D_\eta$の外では局所自由なので，$\mathcal R_\eta$は$S_2$を満たす．
+そのねじれ部分層は局所自由な開集合上で零であるから有限集合に支持されるが，
+深さ$2$以上の加群には非零な有限長部分加群はない．
+従って$\mathcal R_\eta$はtorsion-freeであり，正規な$\mathbb P^3$上で反射的である．
+特に$H$の開近傍に制限するとベクトル束となり，
+全ての$H_k$への制限は局所自由で互いに両立する．
+
+$\xi=c_1(\mathcal O_{\mathbb P^3}(1))$と置く．解消から
+\begin{equation}
+\label{eq:ghost-global-c3}
+ c(\mathcal R_\eta)
+ =\frac{(1-2\xi)^2(1-\xi)^2}{(1-3\xi)^2}
+ =1+4\xi^2+12\xi^3
+ \quad\text{in }\mathbb Z[\xi]/(\xi^4)
+\end{equation}
+である．階数$2$のベクトル束なら第三Chern類は零なので，
+$\mathcal R_\eta$は全体で局所自由にはならない．
+従って$D_\eta$は空でなく，零次元である．
+
+最後に$D_\eta$の長さを，階数$0$の点を除外せず計算する．
+$S=\Bbbk[x_0,x_1,x_2,h]$とし，$I=I_2(\widetilde M)$を
+全ての$2\times2$小行列式で生成される斉次イデアルとする．
+$\operatorname{Proj}(S/I)=D_\eta$は空でない零次元スキームなので，
+$\operatorname{ht}I=3$である．$S$はCohen--Macaulayだから
+$\operatorname{grade}I=3=4-2+1$であり，最大小行列式に対する
+Eagon--Northcott完全性定理を適用できる
+\cite[p.~2, Definition~3.1]{Kustin2015}．
+この定理は最大小行列式イデアルのgradeを仮定し，
+階数$0$の点がないことは要求しない．
+行の次数$1,1,2,2$を用いて各項の次数を計算すると，解消は
+\begin{equation}
+\label{eq:ghost-degeneracy-EN}
+\begin{split}
+0\longrightarrow S(-6)^3
+\longrightarrow S(-5)^4\oplus S(-4)^4
+\longrightarrow S(-4)\oplus S(-3)^4\oplus S(-2)\\
+\longrightarrow S\longrightarrow S/I\longrightarrow0
+\end{split}
+\end{equation}
+となる．従ってHilbert級数は
+\begin{align*}
+ \operatorname{Hilb}_{S/I}(t)
+ &=\frac{1-t^2-4t^3+3t^4+4t^5-3t^6}{(1-t)^4}\\
+ &=\frac{1+3t+5t^2+3t^3}{1-t}.
+\end{align*}
+Hilbert多項式は定数$1+3+5+3=12$であり，
+$\operatorname{length}D_\eta=12$を得る．
+これは$D_\eta$の被約性や，各点での階数がちょうど$1$であることを意味しない．
+\end{proof}
+
+\begin{remark}[形式延長から大域的ベクトル束への接続の限界]
+\label{rem:ghost-globalization-limit}
+定理\ref{thm:ghost-reflexive-globalization}は，この二項解消を変形する方法では
+全ての一次ghostが全形式厚化へ延長する一方，
+同じ二項解消を大域化した余核は必ず第三Chern類$12$を持つことを述べる．
+従って，この族のghostの高次Yoneda積が障害を与えることを期待しても，
+命題\ref{prop:ghost-products-zero}の消滅を越える情報は得られない．
+形式的な延長可能性と大域的な局所自由性は別の問題である．
+
+この結論は，$E$が別の構成による$\mathbb P^3$上のベクトル束へ
+延長できないという主張ではない．
+実際，系\ref{cor:coordinate-square-full-ghosts}の$E$には
+元のモナド束$F_2$という局所自由な延長がある．
+同じ$E$，同じ一次の拡大類，全ての高次まで同一視された形式近傍は区別する必要がある．
+本構成の第三Chern類$12$を，他の大域的延長全てに共通する不変量と扱ってはならない．
+\end{remark}

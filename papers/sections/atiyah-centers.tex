@@ -1,0 +1,175 @@
+% !TEX root = ../hartshorne.tex
+% 2026-12-13 / v0.1. Complete proof; independent novelty not established.
+\section{一次近傍の分裂と射影中心の一意性}
+\label{sec:atiyah-centers}
+
+この節では体 $\Bbbk$ の標数を $0$ とする．
+交代形式やモナド表示を仮定せず，射影中心を変えたときの一次拡大類を記述する．
+結論は，非分解束について，固定した超平面の一次近傍からの還元を分裂させる
+射影中心は存在しても一つだけ，というものである．
+証明は，Luk--Yauの一方向接続による消滅原理
+\cite[Theorem~2.8]{LukYau1993}の代数的な帰結であり，
+その接続原理やそれに基づく分解を新成果として扱わない．
+Atiyah縮約と射影中心を用いた以下の定式化についても独立した新規性は未確認である．
+高次元の階数 $2$ 束でそのような中心が二つ存在することは証明していない．
+
+\subsection{次数を下げる接続と分解}
+
+$V$ を $n+1$ 次元空間，$X=\mathbb P(V)$，$n\geq2$ とし，
+$S=\operatorname{Sym}(V^*)$ と置く．Euler列によって
+\[
+ H^0(X,T_X(-1))\simeq V
+\]
+と同一視する．ベクトル束 $E$ のスカラー主記号を持つ一次微分作用素の層を
+$\mathcal A(E)$ と書く．Atiyah列
+\[
+ 0\longrightarrow\mathcal E nd(E)
+ \longrightarrow\mathcal A(E)\longrightarrow T_X\longrightarrow0
+\]
+を $\mathcal O_X(-1)$ で捩った連結写像を
+\begin{equation}
+\label{eq:atiyah-negative-contraction}
+ \delta_E:V\longrightarrow H^1(X,\mathcal E nd(E)(-1))
+       =\operatorname{Ext}^1_X(E,E(-1))
+\end{equation}
+とする．これはAtiyah類を負の捩りを持つベクトル場で縮約する写像である．
+
+\begin{lemma}[負次数の接続による分解]
+\label{lem:negative-connection-splitting}
+$0\neq v\in V$ について $\delta_E(v)=0$ なら，$E$ は直線束の直和である．
+\end{lemma}
+
+\begin{proof}
+連結写像の定義から，$v$ を主記号とする $\Bbbk$ 線形微分作用素
+\[
+ \nabla:E\longrightarrow E(-1),\qquad
+ \nabla(fs)=f\nabla(s)+v(f)s
+\]
+が存在する．ここで $v$ は $\mathcal O_X\to\mathcal O_X(-1)$ という
+捩れた導分と見なしている．各 $\mathcal O_X(t)$ の局所切断を斉次有理関数で表すと，
+定係数導分 $\partial_v$ が
+$\mathcal O_X(t)\to\mathcal O_X(t-1)$ を定める．
+これはすべての $t$ で積と両立する．従ってテンソル積のLeibniz則により，
+$\nabla$ から $E(t)\to E(t-1)$ が得られる．これは加法的な層の写像なので，
+各コホモロジーにも作用する．
+
+$1\leq i\leq n-1$ を固定し，有限次元空間
+\[
+ M^i=\bigoplus_{t\in\mathbb Z}H^i(X,E(t))
+\]
+上の誘導作用素を $D$ と書く．$\partial_v(x)=1$ となる一次式 $x$ を選ぶと，
+Leibniz則から
+\[
+ [D,x]=\mathrm{id}_{M^i}
+\]
+である．両辺のトレースを取ると $0=\dim_\Bbbk M^i$ を得る．
+標数 $0$ より $M^i=0$ であり，すべての中間コホモロジーが消える．
+Horrocksの判定法から $E$ は分解する．これは一方向接続の原理の
+有限次元次数付きコホモロジーによる直接証明である．
+\end{proof}
+
+\begin{theorem}[Atiyah縮約の単射性]
+\label{thm:atiyah-negative-injection}
+標数 $0$ の体上の $\mathbb P^n$，$n\geq2$，のベクトル束 $E$ について，
+次が成立する．
+\begin{enumerate}
+\item $E$ が直線束の直和でなければ，\eqref{eq:atiyah-negative-contraction}は単射であり，
+\[
+ h^1(X,\mathcal E nd(E)(-1))\geq n+1.
+\]
+\item $E$ が直線束の直和なら，写像の標的は零である．
+\end{enumerate}
+従って $\ker\delta_E\neq0$ と $E$ の分解は同値である．
+\end{theorem}
+
+\begin{proof}
+第一の主張は補題\ref{lem:negative-connection-splitting}の対偶である．
+第二の主張は $n\geq2$ における $H^1(\mathcal O_X(a))=0$ から従う．
+\end{proof}
+
+\begin{remark}[標数の制限]
+正標数へこの定理をそのまま移すことはできない．
+標数 $p>0$ において，
+\[
+ 0\longrightarrow E\longrightarrow\mathcal O_{\mathbb P^n}^{n+1}
+ \xrightarrow{(x_0^p,\ldots,x_n^p)}\mathcal O_{\mathbb P^n}(p)
+ \longrightarrow0
+\]
+と置く．$E$ は局所自由であり，$H^1(E)$ は次数 $p$ の全斉次式の空間を
+$\langle x_0^p,\ldots,x_n^p\rangle$ で割った非零空間なので分解しない．
+しかし各定係数導分は右の行列を零にし，核に作用するため，
+$\delta_E=0$ である．正標数では交換子のトレースから得られる等式は
+次元が $p$ の倍数であることしか意味せず，上の消滅を導けない．
+\end{remark}
+
+\subsection{射影中心に関する拡大類のアフィン性}
+
+$\mathbb P^{n+1}=\mathbb P(V\oplus\Bbbk e)$ とし，
+$H=\mathbb P(V)$，$H_1=V(h^2)$，$h|_V=0$，$h(e)=1$ と置く．
+$F$ は $\mathbb P^{n+1}$ 上の任意階数のベクトル束，$E=F|_H$ とする．
+中心 $p_v=[e+v]$，$v\in V$，からの射影は
+\[
+ \pi_v([w+te])=[w-tv]
+\]
+で与えられる．$\pi_v$ による $\mathcal O_H$ 加群としての完全列
+\[
+ 0\longrightarrow E(-1)\longrightarrow
+ (\pi_v)_*(F|_{H_1})\longrightarrow E\longrightarrow0
+\]
+の類を $\kappa_v\in\operatorname{Ext}^1_H(E,E(-1))$ と書く．
+\begin{proposition}[中心を変えたときの一次拡大類]
+\label{prop:affine-center-class}
+Atiyah類の\v{C}ech表示を $g^{-1}dg$ とする符号規約を取ると，
+\[
+ \kappa_v=\kappa_0+\delta_E(v)
+\]
+である．従って，$E$ が非分解なら，$\pi_v$ に関する還元
+$F|_{H_1}\to E$ が $\mathcal O_H$ 線形に分裂する中心は高々一つである．
+\end{proposition}
+
+\begin{proof}
+$H_1$ 上で $F$ を局所的に自明化し，$\pi_0$ を使ってその遷移行列を
+\[
+ g_{ij}(w,h)=g_{ij}^{(0)}(w)+h g_{ij}^{(1)}(w)\pmod{h^2}
+\]
+と表す．新しい射影の座標は $y=w-hv$ なので，$w=y+hv$ を代入すると
+\[
+ g_{ij}(y+hv,h)=g_{ij}^{(0)}(y)
+   +h\bigl(g_{ij}^{(1)}(y)+\partial_vg_{ij}^{(0)}(y)\bigr)
+   \pmod{h^2}
+\]
+となる．従って拡大類の差は
+$(g_{ij}^{(0)})^{-1}\partial_vg_{ij}^{(0)}$ で表され，
+これは定義したAtiyah縮約である．局所座標・自明化の変更はこの表示を
+\v{C}ech境界だけ変えるので，等式は拡大群で成立する．
+定理\ref{thm:atiyah-negative-injection}により，非分解 $E$ の場合には
+$\kappa_v=0$ の解は高々一つである．
+\end{proof}
+
+\begin{corollary}[二つの中心による分解判定]
+\label{cor:two-centers-splitting}
+標数 $0$ の体上の $\mathbb P^N$，$N\geq3$，のベクトル束 $F$ について，
+ある超平面 $H$ と相異なる二つの中心 $p,q\notin H$ が存在し，
+$F|_{H_1}\to F|_H$ が両中心からの射影に関する $\mathcal O_H$ 加群として
+分裂するなら，$F$ は直線束の直和である．
+逆に $F$ が分解すれば，すべての超平面・中心について一次の還元は分裂する．
+\end{corollary}
+
+\begin{proof}
+命題\ref{prop:affine-center-class}から，仮定の下では $E=F|_H$ が分解する．
+このことから $F$ 自体の分解が従うことを確認する．
+$N-1\geq2$ より $H^1_*(E)=0$ なので，超平面列は
+$h:H^1_*(F)(-1)\to H^1_*(F)$ の全射性を与える．
+この加群は有限次元で $h$ は冪零だから $H^1_*(F)=0$ である．
+従って $E\simeq\bigoplus_i\mathcal O_H(a_i)$ を与える各切断は $F$ へ持ち上がり，
+\[
+ \bigoplus_i\mathcal O_{\mathbb P^N}(a_i)\longrightarrow F
+\]
+を得る．この射は $H$ 上で同型であり，行列式の次数は $0$ なので全域で同型である．
+逆方向は $H^1(H,\mathcal E nd(E)(-1))=0$ から従う．
+\end{proof}
+
+この判定は任意階数・任意のモナド表示に適用できる一方，
+Hartshorne予想の仮定から分裂中心の存在や複数性を供給しない．
+また，最初の非零法線係数が二次以上となる一つの中心があることだけでは
+分解を結論できず，座標冪の例はこの限界を満たす．

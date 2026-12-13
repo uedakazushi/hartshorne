@@ -1,6 +1,6 @@
 # 一次資料・適用範囲・新規性の確認
 
-2026-11-25 / v1.2。以下は実際に確認した資料と、その限界である。分野全体の調査完了や新規性確定を意味しない。
+2026-12-13 / v2.0。以下は実際に確認した資料と、その限界である。分野全体の調査完了や新規性確定を意味しない。
 
 ## 原点と近年の状況
 
@@ -11,7 +11,36 @@
 
 - **I. Coandă and G. Trautmann**, *The splitting criterion of Kempf and the Babylonian tower theorem*, Comm.Algebra34(7) (2006),2485–2488, DOI [10.1080/00927870600650655](https://doi.org/10.1080/00927870600650655)。[著者原稿 math/0411636](https://arxiv.org/pdf/math/0411636)全文を確認。p1の主定理は m>Σ_(i>0) dim Ext1(E,E(−i)) のとき P^{n+m}への大域的延長から分解を導く。p1–2の補題は、**既に大域的に局所自由な束**の各厚化から超平面への還元がO_H加群として分裂することを仮定する。任意の束の形式延長の存在とは異なる。本稿の欠損公式は同じ二つの完全列の有限次数での比較であり、既知の無限次数判定を新成果として扱わない。
 - **G. R. Kempf**, *A criterion for the splitting of a vector bundle*, Forum Math.2 (1990),477–480。書誌と定理の内容はCoandă–Trautmannの原稿で確認したが、Kempf原典全文は今回取得していない。直接の証明入力は確認済みのCoandă–Trautmann補題と通常のcohomologyである。
+- **N. Mohan Kumar**, *Vector Bundles on Projective Spaces*, in C. Musili (ed.), *Advances in Algebra and Geometry*, Hindustan Book Agency (2003),185–188, DOI [10.1007/978-93-86279-12-5_15](https://doi.org/10.1007/978-93-86279-12-5_15)。[出版社のプレビュー](https://page-one.springer.com/pdf/preview/10.1007/978-93-86279-12-5_15) pp185–186でTheorem2と証明の大部分を直接確認。**任意の体、n≥2、任意階数**の束について、全てのe>0でH1(P^n,End(E)(−e))=0なら、かつそのときに限り分解する。KempfのP^{n+1}への延長仮定は不要である。証明は異なる二点からの射影引戻しを全厚化上で同一視し、Grothendieck–Lefschetzにより開近傍で同一視して貼り合わせる。プレビュー後のpp187–188と同次束の判定は未取得。したがって「全負twistの消滅から分解」を本研究の新成果とはしない。
+- **I. Biswas**, *A criterion for the splitting of a principal bundle over a projective space*, Arch.Math.84 (2005),38–45, DOI [10.1007/s00013-004-1192-y](https://doi.org/10.1007/s00013-004-1192-y)。出版社の書誌とabstractを直接確認したが本文は未取得。複素数体、n≥2、reductive Gについて、全k≥1でH1(ad(E_G)(−k))=0であることと一径数部分群への構造群の還元を同値にする。GL_rの場合は上記負twist判定に対応する。主束への一般化も既知である。
+- **G. V. Ravindra and A. Tripathi**, *Grothendieck-Lefschetz and Noether-Lefschetz for bundles*, Proc.AMS149(12) (2021),5025–5034, DOI [10.1090/proc/15519](https://doi.org/10.1090/proc/15519)。[著者公開の刊行版](https://www.cs.umsl.edu/~girivaru/rt5.pdf) §1.2 pp5026–5027で、Kempfの延長仮定をMohan Kumarが除いたことと二つの射影による証明を確認。Theorem4は滑らかな超曲面dim≥3でH1とH2の全負twist消滅を分解と同値にする。Theorem5は滑らかな完全交叉dim≥3、全次数>1でH1の負twistとH2の全twist消滅を仮定する。これらを射影空間上のH1のみの判定と混同しない。
 - **L. Bădescu**, *Infinitesimal extensions of rank two vector bundles on submanifolds of small codimension*, [arXiv:1412.4746](https://arxiv.org/pdf/1412.4746)。Theorem2.4、Proposition2.1、Theorem3.1の記述を確認。滑らかなX⊂P^NでdimX≥(N+3)/2≥4、rank2束の一次近傍への延長と、十分高いtwistの切断の零点の正規束列の分裂を関係付ける。非線形埋め込みであり、線形射影による自動延長の議論をそのまま適用できない。
+
+## Atiyah類・一方向の接続
+
+- **M. F. Atiyah**, *Complex analytic connections in fibre bundles*, Trans.AMS85(1) (1957),181–207, DOI [10.1090/S0002-9947-1957-0086359-5](https://doi.org/10.1090/S0002-9947-1957-0086359-5)。[AMS原典](https://www.ams.org/journals/tran/1957-085-01/S0002-9947-1957-0086359-5/S0002-9947-1957-0086359-5.pdf) §2、Theorems1–2 pp187–188の標準完全列と接続存在の障害類、§4 Theorem5 p195の主束とvector bundleの障害類の符号関係を直接確認。Atiyah類そのものや、ベクトル場との縮約が微分作用素の持上げを測る機構を本研究の新成果とはしない。
+- **H. S. Luk and S. S.-T. Yau**, *Cohomology and splitting criterion for holomorphic vector bundles on CP^n*, Math.Nachr.161 (1993),233–238, DOI [10.1002/mana.19931610117](https://doi.org/10.1002/mana.19931610117)。[著者公開の原典](https://jag.math.tsinghua.edu.cn/Publications/PureMath/63.pdf)のTheorem2.8と証明 pp235–236を直接確認。n≥2でC^{n+1}の原点を除いた空間上の正則束が**一つの座標方向に正則な接続**を持つと、1≤i≤n−1のcohomologyが全て消える。証明は有限次元の中間cohomology上で座標乗法xと方向微分Dが[D,x]=1を満たすことを利用する。Theorem2.9はCP^n上でH1(End(E)(k))の全整数kに対する消滅から分解を導く。Theorem3.3はrank2の弱い方向正則性を扱う。
+- **S. S.-T. Yau and F. Ye**, *Several splitting criteria for vector bundles and reflexive sheaves*, Pacific J.Math.266(2) (2013),449–456, DOI [10.2140/pjm.2013.266.449](https://doi.org/10.2140/pjm.2013.266.449)。[著者公開の刊行版](https://jag.math.tsinghua.edu.cn/Publications/PureMath/288.pdf) TheoremA、Theorem1.8、Definition2.2、p452のLuk–Yau Theorem2.8への参照を確認。複素射影空間上の束について、点からの射影引戻しがその点を越えて局所自由に延長すると分解する。Theorem1.8はMohan Kumarの負twist判定を引用する。
+
+本稿で扱うδ_E:H0(T_{P^n}(−1))→H1(End(E)(−1))について、非零方向の核が存在すると、次数−1の微分作用素から穿孔アフィン錐上に一方向の接続が得られる。したがって**複素数体上でのδ_Eの単射判定はLuk–Yau Theorem2.8の直接の帰結として位置付ける**。標数0の有限次元次数付きcohomology上で交換子のトレースを取る代数的証明と、射影中心を変えた際の厚化類の差の公式を現行原稿で与えるが、同じ形の単射・二中心判定が既刊文献にないとは未確認である。特にH1(End(E)(−1))=0という単一twist判定を、先行研究から独立した新しい原理として宣伝しない。一般のn≥7のrank2束でこの消滅を示す議論は得ていない。
+
+## Toric退化とsmoothability
+
+- **C. Tipler**, *Stable toric sheaves. I: Chern classes*, [arXiv:2510.14651v3](https://arxiv.org/abs/2510.14651v3)（v1:2025-10-16、v3:2026-09-28）。[v3全文](https://arxiv.org/html/2510.14651v3)とPDFを確認した。以下の定理番号はv3による。書誌はこの版に固定し、刊行版の巻号・頁・DOIを未確認のまま補わない。
+
+Proposition2.6は滑らかな偏極toric多様体上で、指定Hilbert多項式のGieseker半安定束の存在を、同じ多項式をもつ**smoothableなGieseker半安定toric torsion-free sheaf**の存在と同値にする。Corollary2.7はP^n上のChern類による定式化、Proposition2.8はrank2半安定の場合をc1=0へ還元する。これは半安定の場合の還元であり、非安定束の問題も自動的に解決するものではない。
+
+Corollary3.6はP^n（n≥3）上のrank2 reflexive toric sheafについてc3=0と局所自由性を同値にする。従って高次Chern類を消した非分解候補の探索はreflexive hullだけでは足りず、その商Q=E**/Eが本質的である。Corollary1.6はq=codim(Q)について、(i)n≥4かつq≥4、または(ii)n≥3、q=2、Qの次元filtrationの純粋商Q_{n−3}(Q)=0かつE半安定、なら非smoothableとする。**q=3の場合はこの系では排除されない**。ここでQ_{n−3}は単なる支持の集合ではなく、本文で定義されたtorsion filtrationの商である。
+
+Theorem1.9（本文Proposition6.4）は各n≥3に対して正整数mを与え、全t>0について安定rank2 toric torsion-free sheaf E_tを構成し、
+
+\[
+c(E_t)=1+(2mt+1)H+(m^2t^2+2mt)H^2
+\]
+
+を満たす。したがってc_i=0（i≥3）かつΔ=4c2−c1²=4mt−1>0の候補が全次元にある。適切に割り切れるtの選択でSchwarzenbergerの整数性制約にも適合するが、**これらの局所自由へのsmoothabilityは証明されていない**。Theorems1.7–1.8はP4・P5でより具体的な族を与える。§6.5末尾は変形理論の解析を今後の課題としている。数値条件とtoric sheafの存在のみをHartshorne予想の反例と扱わない。
+
+本研究で検討する余次元3の局所表示・Extと大域的smoothabilityの関係は、Tiplerの構成自体とは区別する。局所一次変形に平滑化方向がないことだけから、より高次に始まる平滑化や特異点の移動を排除したとは結論しない。
 
 ## Cohomology・syzygy・monad
 
@@ -36,4 +65,4 @@
 
 ## 主原稿の新規性を確認する次の範囲
 
-KempfとCoandă–Trautmannの有限段階の精密化、Lefschetz/Jordan型とcohomology module、冪引き戻しnull-correlationの既存研究を重点的に照合する。原稿に完全証明を書いたことや検索で一致する題名がなかったことを、新規性の証明としない。今回証明した法線係数による分裂次数と安定束の不可視な延長について、既存のモナド変形論・ghostの一般論と重複する部分を区別する。
+Atiyah縮約・一方向接続についてLuk–Yauとの直接の依存関係を明示した上で、射影中心に依存する一次厚化類と二中心判定の正確な既出範囲を確認する。Kempf、Mohan Kumar、Coandă–Trautmannの有限段階の精密化、Lefschetz/Jordan型とcohomology module、冪引き戻しnull-correlationの既存研究も引き続き照合する。法線係数による分裂次数と安定束の不可視な延長は、既存のモナド変形論・ghostの一般論と重複する部分を区別する。高次元への次の接続候補はTiplerの余次元3の商をもつtoric層の変形障害と、Malaspina–Raoのn≥4k境界である。原稿に完全証明を書いたことや検索で一致する題名がなかったことを、新規性の証明としない。
