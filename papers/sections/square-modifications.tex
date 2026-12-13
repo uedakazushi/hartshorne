@@ -1,0 +1,201 @@
+% !TeX root = ../hartshorne.tex
+% 2026-12-13 / v0.1. The local smoothing matrix is due to Chen.
+\section{平方因子型の斉次変形と余次元4の修正}
+\label{sec:square-modifications}
+
+前節で排除した商とは異なり，Chen \cite[Propositions~3.1, 3.5]{Chen2026}の
+平方因子型の商は余次元3で局所平滑化を持つ．
+この節ではその行列を斉次化し，局所平滑化が大域的には
+余次元4の欠陥を残すことを具体的に記述する．
+局所行列の構成を新成果とはせず，斉次化とその後の修正の適用範囲を明示する．
+
+\subsection{斉次化した平坦族}
+
+体は標数0の代数閉体とする．
+$n\geq3$，$a,b\geq1$，$\delta=b+1-a\geq0$とする．
+$\mathbb P^n$の斉次座標を$x_0,\ldots,x_n$とし，
+\[
+ X=x_0,\qquad Y=x_1^b,\qquad Z=x_2^a,
+ \qquad L=V(x_0,x_1,x_2)
+\]
+と置く．$g\in H^0(\mathcal O(\delta))$を$g|_L\neq0$となるように選び，
+$\lambda$を変形パラメータ，$h=\lambda g$とする．
+$Z$はこの小節では多項式であり，閉部分スキームの記号ではない．
+
+次の直線束の和を考える：
+\begin{align*}
+ P_2&=\mathcal O(a-b-1),\\
+ P_1&=\mathcal O(a-b)\oplus\mathcal O(a-1)
+       \oplus\mathcal O(2a-b-1)\oplus\mathcal O,\\
+ P_0&=\mathcal O(a)\oplus\mathcal O(2a-b)
+       \oplus\mathcal O(2a-1)\oplus\mathcal O(b)\oplus\mathcal O(1).
+\end{align*}
+これらの$\mathbb P^n\times\mathbb A^1$への引戻しも同じ記号で表す．
+行列
+\begin{equation}
+ u_\lambda=\begin{pmatrix}X\\Y\\Z\\h\end{pmatrix},\qquad
+ M_\lambda=\begin{pmatrix}
+ Y&-X&-h&Z\\
+ -Z&0&X&0\\
+ 0&Z&-Y&0\\
+ 0&-h&0&Y\\
+ -h&0&0&X
+ \end{pmatrix}
+ \label{eq:homogeneous-chen-matrix}
+\end{equation}
+はそれぞれ$P_2\to P_1$，$P_1\to P_0$という斉次写像を与える．
+
+\begin{theorem}[局所平滑化の斉次化]
+\label{thm:homogeneous-square-family}
+$\mathcal C_\lambda=\operatorname{coker}M_\lambda$と置くと，
+\[
+ 0\longrightarrow P_2\xrightarrow{u_\lambda}P_1
+ \xrightarrow{M_\lambda}P_0\longrightarrow\mathcal C_\lambda
+ \longrightarrow0
+\]
+は全空間および各ファイバー上で完全であり，$\mathcal C$は$\mathbb A^1$上平坦である．
+初期反射層を
+\[
+ \mathcal F=\operatorname{coker}\left(
+ \mathcal O\xrightarrow{(X,Y,Z^2)^t}
+ \mathcal O(1)\oplus\mathcal O(b)\oplus\mathcal O(2a)\right)
+\]
+とすると，特殊ファイバーは第三生成元からの商の核
+\[
+ \mathcal C_0=\ker\left(\mathcal F\longrightarrow
+ \mathcal O_{V(X,Y,Z)}(2a)\right)
+\]
+である．$\lambda\neq0$での非局所自由な台は正確に
+\[
+ D=V(X,Y,Z,g)
+\]
+である．$n=3$なら$D=\varnothing$で，$\mathcal C_\lambda$はベクトル束となる．
+$n\geq4$かつ$\delta>0$なら$D$は非空の余次元4完全交叉であり，
+$\mathcal C_\lambda$は反射的であるが局所自由ではない．
+\end{theorem}
+
+\begin{proof}
+各成分の次数を比較すると写像の斉次性が分かり，直接の乗算で
+$M_\lambda u_\lambda=0$を得る．斉次座標環上で
+$M_\lambda(v_1,v_2,v_3,v_4)^t=0$とする．
+第二行から$Zv_1=Xv_3$であり，$X$と$Z$は互いに素なので，
+$v_1=Xr$，$v_3=Zr$となる．第三行から$v_2=Yr$，
+第一行から$v_4=hr$となる．従って$\ker M_\lambda=\operatorname{im}u_\lambda$である．
+同じ証明は$\lambda$を変数とする全空間と，任意の値へ特殊化した環で成り立つ．
+自由解消を各ファイバーへ制限しても正次数のホモロジーがないため，
+$\operatorname{Tor}_1^{\Bbbk[\lambda]}(\mathcal C,\Bbbk[\lambda]/(\lambda-c))=0$である．
+これは$\Bbbk[\lambda]$上の平坦性を与える．
+
+$\mathcal F$の生成元を$g_0,g_1,g_2$とする．
+$\mathcal C_0$の生成元を
+\[
+ (Zg_2,Yg_2,Xg_2,g_1,g_0)
+\]
+と取れば，最初の三列は正則列$(X,Y,Z)$のKoszul関係，
+第四列は$Xg_0+Yg_1+Z^2g_2=0$から来る．
+これらが全関係を生成することもKoszul解消から従い，特殊ファイバーの表示を得る．
+
+$M_\lambda$の三次小行列式には$X^3,Y^3,Z^3,h^3$が符号を除いて現れる．
+従ってこれらのいずれかが単元である開集合では，行列の階数は3で余核は自由となる．
+一方，四つの成分が全て極大イデアルに入る点では，表示した解消は最小であり，
+余核は自由ではない．これで非局所自由な台を得る．
+
+$g|_L\neq0$なので，$\delta>0$のとき$(X,Y,Z,g)$は斉次座標環の正則列である．
+$n=3$では$L$は一点であり，$g$はその点で消えないため$D=\varnothing$となる．
+$n\geq4$では$L\simeq\mathbb P^{n-3}$上の正次数の切断$g|_L$の零点が非空である．
+$D$上の局所環の次元は4以上であり，表示した解消の長さが2であることから，
+Auslander--Buchsbaum公式により深さは2以上となる．
+その他の点では局所自由なので，$\mathcal C_\lambda$はtorsion-freeで$S_2$を満たし，反射的である．
+\end{proof}
+
+\begin{proposition}[余次元4の欠陥の記述]
+\label{prop:square-codim-four-defect}
+定理\ref{thm:homogeneous-square-family}で$n\geq4$，$\delta>0$，$\lambda\neq0$とする．
+このとき
+\[
+ \mathcal E xt^1(\mathcal C_\lambda,\mathcal O)
+       \simeq\mathcal O_D(-a),\qquad
+ \mathcal E xt^2(\mathcal C_\lambda,\mathcal O)
+       \simeq\mathcal O_D(\delta).
+\]
+また$\operatorname{Fitt}_2(\mathcal C_\lambda)=\mathcal I_D^3$である．
+従って$D$の次数は$ab\delta$で，二つのExtの支持サイクルはいずれも
+$ab\delta H^4$，Fittingスキームのサイクルは$15ab\delta H^4$である．
+$\mathcal C_\lambda$は任意のDVR上の変形でも局所自由な層へ平滑化しない．
+\end{proposition}
+
+\begin{proof}
+第二Extは双対解消の最後の余核なので，$P_2^*=\mathcal O(\delta)$から表示式を得る．
+第一Extを局所的に計算する．$u=(X,Y,Z,h)^t$とし，
+$k_{ij}=u_j e_i-u_i e_j$をKoszul関係とする．
+$M^t$の像は，符号を除いて
+\[
+ k_{13},\ k_{23},\ k_{14},\ k_{24},\ k_{12}-k_{34}
+\]
+で生成される．従って第一Extは$k_{12}=k_{34}$で生成される．
+Koszulの第三微分の四つの関係は，この元に対する
+$Z,h,X,Y$の消滅を与え，これらが全関係である．
+その斉次生成元は$\mathcal O(-a)$から来るので，第一式を得る．
+
+三次小行列式は全て$(X,Y,Z,h)^3$に属する．
+逆に，四変数の三次単項式20個はそれぞれ符号を除いて単一の三次小行列式として現れる．
+従ってFittingイデアルはその三乗と一致する．
+これは整数係数の多項式恒等式であり，証明書となる小行列式の選択は再現コードにも含めている．
+完全交叉イデアル$I$の随伴次数環は$(R/I)[T_1,T_2,T_3,T_4]$なので，
+$R/I^3$の長さは$(1+4+10)\ell(R/I)=15\ell(R/I)$である．
+
+最後に$D$の任意の既約成分の一般点で局所化する．
+その正則局所環の次元は4で，解消の最終列の四成分は極大イデアルを根基に持つ．
+定理\ref{thm:last-syzygy-height}を$d=q=4$として適用すれば，平滑化不能が従う．
+\end{proof}
+
+\subsection{Chern補正に必要な数値とその限界}
+
+\begin{proposition}[平方因子型の第四Chern類]
+\label{prop:square-fourth-chern}
+上記の平坦族のChern類は
+\[
+ c_1=1+b+2a,\qquad c_2=b+2a+2ab,\qquad
+ c_3=0,\qquad c_4=-5ab\delta
+\]
+である．第四Chern類は$n\geq4$の場合に読む．
+$b=2a$なら$\mathcal C_0$はslope-stableであり，$\delta=a+1>0$となる．
+この系列で余次元4の商を取って$c_4$を消すためには，商のサイクルが
+\[
+ p_4H^4,\qquad p_4=\frac53a^2(a+1)
+\]
+であることが必要である．
+\end{proposition}
+
+\begin{proof}
+$l=b+1=a+\delta$と置く．$D$のKoszul解消を展開すると
+\begin{align*}
+ [\mathcal C_\lambda(-a)]={}&
+ [\mathcal O(1)]+[\mathcal O(b)]+[\mathcal O(a)]+[\mathcal O(\delta)]\\
+ &-[\mathcal O]-[\mathcal O(l)]+[\mathcal O_D(l)]
+\end{align*}
+を得る．右辺の最後の項を除いた仮想階数2の類の全Chern類は
+\[
+ \frac{(1+H)(1+bH)(1+aH)(1+\delta H)}{1+lH}.
+\]
+二組の次数の和が$1+b=a+\delta=l$なので，
+その$c_1,c_2,c_3,c_4$はそれぞれ$l,b+a\delta,0,ab\delta$である．
+余次元4の層$\mathcal O_D(l)$を加えると，$c_1,c_2,c_3$は変わらず，
+$c_4$は$6[D]=6ab\delta H^4$だけ減る．
+従って$c_4=-5ab\delta$となる．$a$で捩ると記載した$c_1,c_2$を得る．
+階数2で$c_3=0$の場合$c_4$は直線束の捩りで変わらない．
+特殊ファイバーにも平坦性によって同じ式が成り立つ．
+
+幅$(1,2a,2a)$の三つの相異なる直線はTiplerの狭義三角不等式を満たし，
+$\mathcal F$はslope-stableである\cite[Corollary~2.5]{Tipler2026}．
+$\mathcal C_0\subset\mathcal F$は余次元3の商を持つため，同じ傾きでslope-stableとなる．
+余次元4の商の核を取ると$c_4$は$6p_4$増えるので，最後の式が従う．
+\end{proof}
+
+\begin{remark}
+$\delta=0$で$g$を非零定数に取ると，$\lambda\neq0$では定数成分を用いて複体を消去でき，
+$\mathcal C_\lambda\simeq\mathcal O(a+1)\oplus\mathcal O(2a-1)$となる．
+従って，全次元で束へ変形するこの境界の場合にも，非分解束は得られない．
+$\delta>0$の三次元の場合はChenの局所平滑化の斉次化であり，
+高次元の非分解束の構成ではない．
+\end{remark}

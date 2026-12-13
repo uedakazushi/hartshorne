@@ -1,8 +1,10 @@
 # 研究ノートの入口
 
-2026-12-13 / v2.1
+2026-12-13 / v2.2
 
 ## 1. 確定している数学と状態
+
+トーリック平滑化の入口は [非平滑化と適用範囲](toric_smoothability.md)、具体的な層は [大域模型](toric_global_models.md)、平方因子型の斉次化の完全証明は主原稿第 `sec:square-modifications` 節を参照する。余次元4の欠陥長からc4を決める一般式は成立しない。[安定反射層の反例](fourfold_reflexive_counterexample.md)にc=(1,0,2,0,−21)、両局所Ext長4の構成と証明を保持する。
 
 有限厚化の欠損公式と例の証明は [主原稿](../papers/hartshorne.tex) を正本とする。定理 `thm:jet-defect`、系 `cor:finite-split`・`cor:regularity-jet`、定理 `thm:sharp-examples`、命題 `prop:support-jets`、補題 `lem:symplectic-negative-injection`、定理 `thm:normal-coefficient-depth`、系 `cor:stable-four-dimensional-ghosts`、定理 `thm:ghost-dimension-twelve` を参照。ここには全文を複製しない。原稿の論理を独立点検済みだが、新規性・公表価値は未確定であり、Hartshorne予想への新しい範囲の解決ではない。
 

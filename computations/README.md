@@ -1,6 +1,6 @@
 # 厳密計算の再現
 
-2026-12-13 / v1.2
+2026-12-13 / v1.3
 
 いずれも Python 3.10 以上の標準ライブラリのみを使用する。浮動小数点や外部サービスは不要。repoのルートで実行する。
 
@@ -9,6 +9,7 @@ python computations/schwarzenberger.py --verify
 python computations/jet_defects.py --verify
 python computations/local_ext_models.py --verify
 python computations/local_self_ext.py --verify
+python computations/square_modifications.py --verify
 ```
 
 ## Schwarzenberger 条件
@@ -90,4 +91,16 @@ python computations/local_self_ext.py --b 2 --c 2 --p 2 --characters
 
 指標0の消滅はトーラス同変な一次変形がないことを表し、非同変な変形方向の不存在を意味しない。ここで検算したのは局所自己 Ext であり、Kuranishi 写像、大域的な Ext1(𝓔,𝓔(−1))、平滑化の可否を計算したものではない。非平滑化は最小解消の成分数とイデアルの高さを使う別の証明で扱う。
 
-一般の証明は `papers/hartshorne.tex`、`notes/toric_smoothability.md`、`notes/local_self_ext.md` を正本とし、形式証明器による検証は実施していない。大量の生成行列・キャッシュは保存しない。
+## 平方因子型の斉次変形
+
+`square_modifications.py` は四つの独立変数X,Y,Z,hの整数係数多項式環上で、主原稿の5×4行列Mと最終列uについてMu=0、全ての4次小行列式が零であることを検査する。さらに四変数の三次単項式20個が、それぞれ符号を除いて単一の3次小行列式に等しいことを検査する。従ってFitt2=I³の検算は有限個の数値代入ではなく、普遍的な整数係数恒等式である。
+
+```sh
+python computations/square_modifications.py --verify --certificate
+```
+
+`--certificate` は20個の単項式に対応する行・列・符号を表示する。再生成可能なので表示結果のファイルは保存しない。
+
+別に81組の(a,b)で斉次次数、全Chern類の積からc1〜c5の公式、δ=0の分解境界を厳密検算した。Chern類の一般証明は主原稿と大域模型ノートにあり、この81例のみを一般証明とはしない。平坦性・完全性・Ext層・平滑化不能は代数的な証明で検証している。
+
+一般の証明は `papers/hartshorne.tex` と各研究ノートを正本とし、形式証明器による検証は実施していない。大量の生成行列・キャッシュは保存しない。

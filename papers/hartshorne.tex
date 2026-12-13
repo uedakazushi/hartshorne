@@ -1,4 +1,4 @@
-% 2026-12-13 / v0.5. See README for verification and prior-art status.
+% 2026-12-13 / v0.6. See README for verification and prior-art status.
 % Engine and output are controlled by the repository .latexmkrc.
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -20,7 +20,7 @@
 \renewcommand{\proofname}{証明}
 \title{射影空間上の局所自由性と延長の障害\texorpdfstring{\\}{ }トーリック退化，負の自己延長，有限厚化}
 \author{}
-\date{2026年12月13日\quad v0.5（新規性確認前の研究草稿）}
+\date{2026年12月13日\quad v0.6（新規性確認前の研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -30,6 +30,10 @@
 全次元の明示的代表層について，非同変変形や分岐したパラメータも含めて平滑化を排除する．
 Chenの既知の最小例と同じsyzygyの障害を用いるものであり，
 同じChern類を持つ全ての層を排除する主張ではない．
+さらに，Chenの局所平滑化行列を斉次化し，三次元での束への変形と，
+四次元以上で残る余次元4の反射層の欠陥を記述する．
+余次元4の商による修正にはTorの比較写像から得られる平滑化障害があり，
+高次Chern類を消しても局所自由性が回復するとは限らない．
 次にLuk--Yauの一方向接続による分解原理を代数的に再証明し，
 標数0の非分解束についてAtiyah縮約
 $H^0(T_{\mathbb P^n}(-1))\to\operatorname{Ext}^1(E,E(-1))$が単射であることを示す．
@@ -76,6 +80,14 @@ Tipler \cite[Proposition~2.6, Corollary~2.7]{Tipler2026}は，半安定束の存
 \cite[Proposition~3.1, Example~3.7]{Chen2026}．
 従って，この排除を同じChern多項式を持つ全ての層へ拡大することはできない．
 Tiplerの定理番号はarXiv v3，Chenの定理番号はarXiv v1に固定する．
+
+第\ref{sec:square-modifications}節では，Chenの平方因子型の商から得られる
+局所平滑化を斉次化する．その特殊ファイバーの第四Chern類は
+$-5ab(b+1-a)$であり，三次元で使えた変形は高次元では余次元4の反射層の
+特異性を残す．そのExt層とFittingイデアルを求め，
+さらにChern補正のための余次元4の商に対するTorの判定を与える．
+局所行列自体はChenの構成であり，斉次化・具体的修正への適用と先行研究との
+重なりは別に確認を要する．
 
 無限小延長に関する一般的な入力は，一方向の接続による分解原理である．
 Luk--Yau \cite[Theorem~2.8]{LukYau1993} は穴あきアフィン空間上での
@@ -133,10 +145,10 @@ Yoneda積を決定し，形式的な延長と大域的な局所自由性の差�
 有限射による引戻しは既知の道具である．
 本稿に証明を与えた有限次数の判定・明示例と，既存のモナド変形論との
 正確な重なりの確認は残る．新規性が確定した公表論文としてはまだ扱わない．
-また，以下の階数2の非分解例は $\mathbb P^3$ 上のものであり，
-Hartshorne予想の高次元の範囲の反例ではない．
+本稿はHartshorne予想の高次元の範囲に非分解束を構成していない．
 
 \input{sections/toric-nonsmoothability}
+\input{sections/square-modifications}
 
 \section{厚化上の還元と中間コホモロジー}
 

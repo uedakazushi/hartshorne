@@ -1,6 +1,6 @@
 # Hartshorne 分解予想と局所自由性の障害
 
-2026-12-13 / v2.1
+2026-12-13 / v2.2
 
 **再開時は [現行研究方針](00_research_plan.md) を最初に読む。** 正本は本repoのmain、全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
 
@@ -13,7 +13,8 @@
 | 最終syzygyによる平滑化障害 | 三次元局所模型の解消のBetti数(4,3,1)と最終列(x,−z^p,y)から、四次元の全空間上のExt欠陥が残存すると証明。任意のDVR変形、非同変変形、分岐を含む。完全証明・独立点検済み。Chenの既知の最小例と同じ機構。 |
 | Tipler構成への適用 | Proposition6.2の指定flag、最初の幅(1,b,c)、p3≥1の代表層は平滑化不能。残りの幅と指定高余次元修正は任意。Theorems1.7–1.9の明示的代表元を含む。具体的一括適用の独立新規性は未確定。 |
 | 局所自己Ext | 全b,c,p≥1で長さExt1(E,E)=3bc+3p+min(c,p)、長さExt2(E,E)=4p。全指標・完全列を証明。指標0はないが非同変一次変形は存在。19例の全指標で厳密検算。 |
-| 大域的表示と次の候補 | 三正幅のflag型を飽和単項式商の核として表示。Chenの局所平滑化可能な平方因子型商の大域化ではc3=0、c4=5ab(a−b−1)。b=2aの安定系列には高余次元補正が必要。実際の補正商と平滑化の両立は未解決。 |
+| 平方因子型の斉次変形 | Chenの既知の局所行列を斉次化し平坦族を構成。n=3では束、n≥4・δ=b+1−a>0では余次元4完全交叉Dに特異性を持つ反射層。Ext1=O_D(−a)、Ext2=O_D(δ)、Fitt2=I_D³。変形後の反射層も高さ障害により非平滑化。完全証明・独立点検済み。 |
+| 大域Chern類と公式の限界 | 平方因子型はc3=0、c4=−5abδ。b=2aの安定系列では高余次元補正が必要。係数−5は模型固有であり、安定反射層/P4でc4=−21・両局所Ext長4となる反例も証明した。 |
 | 一方向接続とAtiyah縮約 | 非分解E/Pn、n≥2ならH0(T(-1))→Ext1(E,E(-1))が単射。二つの一次分裂中心があれば分解。Luk–Yauの既知原理の自己完結な代数的証明を保持。 |
 | 有限厚化と法線係数 | Jordan欠損、regularity上界、端階数1の交代形式モナドの分裂次数、座標冪引戻しの全超平面・中心分類。高次元rank2で分裂を強制する入力は未解決。 |
 | 全負捩りの不可視延長 | 安定rank2 E/P2、c1=0,c2=4,H1(E(1))=0でG1は12次元、G2は4次元、G≥3は零。二重Yoneda積は零、G1とG2はSerre直交補。完全証明・独立点検済み、具体的新規性未確認。 |
@@ -24,7 +25,7 @@
 
 ## 次の課題
 
-Chenの平方因子型商を出発点とし、余次元4以上でChern類を消す修正が局所平滑化可能性を保つかを調べる。b=2aの安定系列ではc4=−10a²(a+1)で、余次元4の補正cycle classは(5/3)a²(a+1) H⁴を要する。まずa=3の補正量60で、実際の商と自由解消を調べる。局所的な候補が残る場合に非同変変形の貼り合わせと大域障害へ進む。既に排除したflag型の大域自己Ext計算は優先しない。非安定束とP7の孤立cohomology境界は並行課題として保持する。
+Chenの平方因子型商を出発点とし、余次元4以上でChern類を消す修正が局所平滑化可能性を保つかを調べる。b=2aの安定系列ではc4=−10a²(a+1)で、余次元4の補正cycle classは(5/3)a²(a+1) H⁴を要する。a=2の補正量20、a=3の補正量60を含む実際の商を、Tor2の比較写像と自由解消で選別する。高さ障害を通過する商については、中間微分と整合する変形の構成が必要である。非同変な局所変形を構成した後に貼り合わせと大域障害へ進む。非安定束とP7の孤立cohomology境界は並行課題として保持する。
 
 ## 現行資料
 
@@ -38,6 +39,7 @@ Chenの平方因子型商を出発点とし、余次元4以上でChern類を消�
 | [notes/toric_smoothability.md](notes/toric_smoothability.md) | トーリック研究の入口、排除範囲、補助的な負のExt判定 |
 | [notes/local_self_ext.md](notes/local_self_ext.md) | 局所自己Extの完全列、全指標、長さの証明 |
 | [notes/toric_global_models.md](notes/toric_global_models.md) | 飽和単項式商、全K0類、平方因子型の次の候補 |
+| [notes/fourfold_reflexive_counterexample.md](notes/fourfold_reflexive_counterexample.md) | 一般の反射層ではExt欠陥長からc4を決められない反例 |
 | [notes/literature.md](notes/literature.md) | 一次資料・定理番号・適用範囲・新規性の確認 |
 | [notes/arithmetic_obstructions.md](notes/arithmetic_obstructions.md) | 数値条件の証明と既知結果との比較 |
 | [computations/](computations/) | 厳密計算と再現手順 |
@@ -49,6 +51,7 @@ python computations/schwarzenberger.py --verify
 python computations/jet_defects.py --verify
 python computations/local_ext_models.py --verify
 python computations/local_self_ext.py --verify
+python computations/square_modifications.py --verify
 latexmk
 ```
 
@@ -57,9 +60,10 @@ latexmk
 ## 検証状態
 
 - 最終syzygyの高さ障害、Tiplerの局所模型との同定、指定代表層の非平滑化を独立に論理点検した。一般ファイバーの局所化と再完備化の違いも原稿に明記。局所自己Extは一般の代数的証明と別の行列計算で検証した。形式証明器による確認ではない。
-- 大域単項式模型のK0表示、平方因子型商のChern類を独立に導出・点検した。c4・c5の記号展開も一致した。高余次元補正の実在・局所平滑化可能性・大域平滑化は未証明。
+- 大域単項式模型のK0表示、平方因子型の斉次平坦族、Ext層・Fittingイデアル、Chern類を独立に導出・点検した。一般反射層への係数−5の拡張は反例で排除した。これらは形式証明器による検証ではない。
 - Chen2026のTheorem2.3、Proposition3.1・3.5、Example3.7、Lemma3.10、Perrinの2001年原稿の必要条件、Tipler v3の指定箇所を一次資料で確認。Tiplerの刊行書誌情報を確認したが、定理番号はv3に固定した。局所機構と具体的適用の新規性を区別する。
 - 今回の局所自己Extは19例・3136指標・6272回の有理数体上の厳密な階数評価で全指標が一致した。検査箱が全ての非零指標を含むことも証明している。
 - 同日既確認の算術は1687組のChern数、次数48まで・15素数。Jordan欠損は40組・456階数。局所双対Extは5例・133次数成分・266階数。今回これらの変更していない計算は再実行していない。
-- 主原稿v0.5はLuaLaTeX・BibTeX・latexmkにより29ページのPDFとSyncTeXを生成。最終ログに未定義参照・引用、Overfull/Underfull警告はない。全ページの概観と新しい主証明のページ4・5・7の拡大表示を確認した。標準TeXのformat・日本語依存が不足する実行環境では利用可能な補助TeX環境を指定した。完全なTeX Live環境では上記latexmkを用いる。
+- 平方因子型の行列について、整数係数多項式環上のMu=0、全4次小行列式零、三次単項式20個の小行列式証明書を検算。別に81組で斉次次数・c1〜c5・分解境界を厳密検算した。
+- 主原稿v0.6はLuaLaTeX・BibTeX・latexmkにより32ページのPDFとSyncTeXを生成。最終ログに未定義参照・引用、Overfull/Underfull警告はない。現版の画面表示点検は未実施。標準TeXのformat・日本語依存が不足する実行環境では利用可能な補助TeX環境を指定した。完全なTeX Live環境では上記latexmkを用いる。
 - VS CodeのUI操作と形式証明器は未実行。代表層の平滑化不能は証明したが、全トーリック候補の分類・全候補の大域Ext・Hartshorne予想全体の解決は未達成。
